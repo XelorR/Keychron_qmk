@@ -179,9 +179,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [U_MOUSE] = K11_LAYOUT(
         ROW0_FKEYS,
-        _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
-        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             JIGGLE,  MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______, _______, _______, _______,
-        _______, KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
+        KC_J,    TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
+        KC_I,    KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             JIGGLE,  MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______, _______, _______, _______,
+        KC_M,    KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
     // Bottom-right row: Keychron wireless hosts (BT 1/2/3, 2.4G) as in k11 miryoku
