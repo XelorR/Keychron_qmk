@@ -1,8 +1,8 @@
-// Miryoku-RU keymap for Keychron K11 Max JIS (RGB, encoder)
-// Ported from X.Tips X7S miryoku_ru:
+// Miryoku-RU keymap — reference implementation (Keychron K11 Max JIS, RGB, encoder).
+// This is the source of truth for the layout; other boards are ported from here.
 // Miryoku (Colemak-DH, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
-// shortcuts by base positions, HRM with Chordal Hold / Flow Tap.
-// Keys outside the Miryoku 3x5+3 area follow the k11 "miryoku" keymap.
+// shortcuts by base positions, HRM with Chordal Hold / Flow Tap, gaming layers.
+// The Miryoku 3x5+3 core is board-independent; keys outside it are board extras.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
@@ -16,13 +16,15 @@
 /* Layers                                                                     */
 /* ========================================================================== */
 // Keychron Mac/Win switch selects the default layer: "mac" -> layer 0, "win" -> layer 1.
-// So U_BASE must be 0 and U_TAP (the gaming layer on this board) must be 1.
+// So U_BASE must be 0 and U_TAP must be 1.
 // Order matters: QMK picks the highest active layer, default layers included.
+// GAME is a default layer, so it must sit below FUN / GMFN.
 // SHORTCUT must be above EXTRA but below every momentary layer.
 enum layers {
     U_BASE,     // 0: Colemak-DH + HRM (OS: US)         <- switch "mac"
     U_TAP,      // 1: QWERTY, no tap-hold (gaming)      <- switch "win"
     U_EXTRA,    // QWERTY + HRM (OS: RU -> ЙЦУКЕН)
+    U_GAME,     // gaming (default layer, entered by combo)
     U_SHORTCUT, // copy of BASE, auto-on while Ctrl/Alt/Gui is active on EXTRA
     U_BUTTON,
     U_NAV,
@@ -34,6 +36,7 @@ enum layers {
     U_SYM,
     U_SYM_E,    // overlay: SYM + EXTRA (: -> ^)
     U_FUN,
+    U_GMFN,     // gaming function layer
 };
 
 #define LBIT(l) ((layer_state_t)1 << (l))
@@ -48,6 +51,8 @@ enum custom_keycodes {
     TO_US_BASE,               // US + default BASE
     TO_RU_EXTRA,              // RU + default EXTRA
     CW_RU,                    // Caps Word that treats ;'[],.` as letters
+    GAME_ENTER,               // go to GAME (combo on BASE / EXTRA / TAP)
+    GAME_EXIT,                // leave GAME back to the previous alpha layer
     JIGGLE,                   // mouse jiggler (jiggler.c): tap to start, any key stops
     BSPC_5,                   // 5x Backspace (encoder on MEDIA)
     MINS_5,                   // 5x minus     (encoder on MEDIA)
@@ -66,7 +71,7 @@ enum custom_keycodes {
 #define U_PST S(KC_INS)
 #define U_RDO C(KC_Y)
 
-// Non-Miryoku keys, as in the k11 miryoku keymap (Windows variant)
+// Board extras outside the Miryoku core (Windows)
 #define U_WIN KC_LGUI
 #define U_ALT KC_LALT
 #define U_CMD KC_RCTL
@@ -120,7 +125,7 @@ enum {
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
 
 // Colemak-DH, ' instead of ; — used for BASE and SHORTCUT.
-// Right-half B duplicates the key left of it (KC_V), as k11 miryoku duplicates B.
+// Right-half B (board extra) duplicates the key left of it: KC_V here.
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
     KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
@@ -133,7 +138,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [U_BASE] = LAYER_BASE,
 
-    // k11 miryoku TAP layer; left Fn -> MOUSE, right Fn -> plain Enter
+    // Plain QWERTY, no tap-hold; left Fn -> MOUSE, right Fn -> plain Enter
     [U_TAP] = K11_LAYOUT(
         KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,             KC_6,         KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,             KC_Y,         KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC,          KC_DEL,
@@ -142,13 +147,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL, U_CMD,   U_WIN,   U_ALT,   KC_SPC,  MO(U_MOUSE),      KC_ENT,       KC_SPC,  KC_RALT, U_CMD,                     KC_LEFT, KC_DOWN, KC_RGHT),
 
     // Plain QWERTY with ; in place (= Ж in ЙЦУКЕН). Same HRM / LT positions as BASE.
-    // Extras = k11 QWERTY extras: ` [ ] ' give Ё Х Ъ Э at their usual places.
+    // Extras as on a QWERTY board: ` [ ] ' give Ё Х Ъ Э at their usual places.
     [U_EXTRA] = K11_LAYOUT(
         ROW0_NUM,
         KC_TAB,  KC_Q,               KC_W,          KC_E,          KC_R,          KC_T,             KC_Y,     KC_U,          KC_I,          KC_O,           KC_P,                  KC_LBRC, KC_RBRC,          KC_DEL,
         KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_S),  LCTL_T(KC_D),  LSFT_T(KC_F),  KC_G,             KC_H,     LSFT_T(KC_J),  LCTL_T(KC_K),  LALT_T(KC_L),   LGUI_T(KC_SCLN),       KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME,
         KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_V,          KC_B,    KC_B,    KC_N,     KC_M,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP,
         ROW4_HOLD),
+
+    // Core: WASD-style left hand shifted one column right, arrows on the right.
+    // Extras as on TAP. Thumbs: Alt / Space / GMFN | Enter / Space / FUN.
+    [U_GAME] = K11_LAYOUT(
+        KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,             KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE,
+        _______, KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,             U_NA,    U_NA,    KC_UP,   U_NA,    KC_TAB,  KC_LBRC, KC_RBRC,          KC_DEL,
+        KC_CAPS, KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,             U_NA,    KC_LEFT, KC_DOWN, KC_RGHT, KC_RSFT, KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME,
+        _______, KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_V,    U_NA,    U_NA,    U_NA,    U_NA,    KC_RCTL, KC_RSFT, KC_RSFT, KC_UP,
+        _______, U_CMD,   U_WIN,   KC_LALT, KC_SPC,  MO(U_GMFN),       KC_ENT,  KC_SPC,  MO(U_FUN), U_CMD,                   KC_LEFT, KC_DOWN, KC_RGHT),
 
     // Switched on automatically while Ctrl / Alt / Gui is held on EXTRA
     [U_SHORTCUT] = LAYER_BASE,
@@ -162,7 +176,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,   _______, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______, _______,
         _______, _______, _______, MS_BTN3, MS_BTN1, MS_BTN2,          MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
-    // k11 had dynamic (VIA) macros M0..M3 next to the arrows; VIA is off here -> U_NU
     [U_NAV] = K11_LAYOUT(
         ROW0_FKEYS,
         _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
@@ -184,7 +197,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_M,    KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
-    // Bottom-right row: Keychron wireless hosts (BT 1/2/3, 2.4G) as in k11 miryoku
+    // Bottom-right row: Keychron wireless hosts (BT 1/2/3, 2.4G)
     [U_MEDIA] = K11_LAYOUT(
         ROW0_MEDIA,
         _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             UG_TOGG, UG_NEXT, UG_HUEU, UG_SATU, UG_VALU, _______, _______,          _______,
@@ -228,16 +241,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_F11,  KC_F4,   KC_F5,   KC_F6,   KC_SCRL,          U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
         _______, KC_F10,  KC_F1,   KC_F2,   KC_F3,   KC_PAUS, BAT_LVL, U_NA,    TD_FUN,  TD_MEDI, KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_APP,  KC_SPC,  KC_TAB,           U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
+
+    // Held from GAME (left Fn). Core: numpad 1-9 under WASD + the QWERTY keys GAME hides.
+    // Right Fn = back to the alpha layer used before GAME.
+    [U_GMFN] = K11_LAYOUT(
+        KC_GRV,  KC_6,    KC_7,    KC_8,    KC_9,    KC_0,             KC_F6,   KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG,
+        KC_J,    KC_ESC,  KC_7,    KC_8,    KC_9,    KC_T,             KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    _______, _______,          _______,
+        KC_I,    KC_I,    KC_4,    KC_5,    KC_6,    KC_G,             KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, _______, _______, _______, _______,
+        KC_M,    KC_M,    KC_1,    KC_2,    KC_3,    KC_B,    BAT_LVL, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, _______, _______, _______,
+        _______, _______, _______, KC_PSCR, KC_CAPS, _______,          GAME_EXIT, U_NA,  U_NA,    _______,                   _______, _______, _______),
 };
 
 /* ========================================================================== */
-/* Encoder (per layer, as in k11 miryoku)                                     */
+/* Encoder (per layer)                                                        */
 /* ========================================================================== */
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
     [U_BASE]     = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [U_TAP]      = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [U_EXTRA]    = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [U_GAME]     = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [U_SHORTCUT] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [U_BUTTON]   = { ENCODER_CCW_CW(UG_VALD, UG_VALU) },
     [U_NAV]      = { ENCODER_CCW_CW(U_UND,   U_RDO)   },
@@ -249,6 +272,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
     [U_SYM]      = { ENCODER_CCW_CW(UG_VALD, UG_VALU) },
     [U_SYM_E]    = { ENCODER_CCW_CW(UG_VALD, UG_VALU) },
     [U_FUN]      = { ENCODER_CCW_CW(UG_VALD, UG_VALU) },
+    [U_GMFN]     = { ENCODER_CCW_CW(UG_VALD, UG_VALU) },
 };
 #endif // ENCODER_MAP_ENABLE
 
@@ -273,6 +297,7 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = K11_LAYOUT(
 /* State: default layer, overlays, shortcut layer                             */
 /* ========================================================================== */
 static uint8_t g_default_layer = U_BASE;
+static uint8_t g_pre_game_layer = U_BASE;
 static bool    g_cw_ru         = false;
 
 // Mods that make EXTRA fall through to BASE positions. Shift and AltGr excluded.
@@ -386,6 +411,9 @@ enum combo_events {
     CB_E_QUOT,
     CB_E_RBRC,
     CB_E_GRV,
+    // Middle fingers, top row: Colemak-DH f+u (BASE), qwerty e+i (EXTRA, TAP)
+    CB_GAME_CM,
+    CB_GAME_QW,
 };
 
 const uint16_t PROGMEM cmb_b_us[]   = {KC_W, KC_P, COMBO_END};
@@ -396,6 +424,8 @@ const uint16_t PROGMEM cmb_e_lbrc[] = {KC_U, KC_I, COMBO_END};
 const uint16_t PROGMEM cmb_e_quot[] = {KC_I, KC_O, COMBO_END};
 const uint16_t PROGMEM cmb_e_rbrc[] = {KC_M, KC_COMM, COMBO_END};
 const uint16_t PROGMEM cmb_e_grv[]  = {KC_COMM, ALGR_T(KC_DOT), COMBO_END};
+const uint16_t PROGMEM cmb_game_cm[] = {KC_F, KC_U, COMBO_END};
+const uint16_t PROGMEM cmb_game_qw[] = {KC_E, KC_I, COMBO_END};
 
 combo_t key_combos[] = {
     [CB_B_US]   = COMBO(cmb_b_us, LANG_US),
@@ -406,6 +436,8 @@ combo_t key_combos[] = {
     [CB_E_QUOT] = COMBO(cmb_e_quot, KC_QUOT), // э
     [CB_E_RBRC] = COMBO(cmb_e_rbrc, KC_RBRC), // ъ
     [CB_E_GRV]  = COMBO(cmb_e_grv, KC_GRV),   // ё
+    [CB_GAME_CM] = COMBO(cmb_game_cm, GAME_ENTER),
+    [CB_GAME_QW] = COMBO(cmb_game_qw, GAME_ENTER),
 };
 
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
@@ -415,6 +447,10 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
         case CB_B_US:
         case CB_B_RU:
             return top == U_BASE;
+        case CB_GAME_CM:
+            return top == U_BASE;
+        case CB_GAME_QW:
+            return top == U_EXTRA || top == U_TAP;
         default:
             return top == U_EXTRA;
     }
@@ -519,6 +555,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                     g_cw_ru = true;
                 }
             }
+            return false;
+        case GAME_ENTER:
+            if (pressed) {
+                g_pre_game_layer = g_default_layer; // BASE / EXTRA / TAP (combo is limited to these)
+                set_default(U_GAME);
+            }
+            return false;
+        case GAME_EXIT:
+            if (pressed) set_default(g_pre_game_layer);
             return false;
         case BSPC_5:
             if (pressed) {

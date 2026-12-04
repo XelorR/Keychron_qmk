@@ -1,4 +1,4 @@
-// Miryoku-RU keymap for Keychron K11 Max JIS (RGB), ported from X.Tips X7S miryoku_ru
+// Miryoku-RU keymap — reference implementation (Keychron K11 Max JIS, RGB)
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
@@ -44,7 +44,7 @@
 
 #undef COMBO_TERM
 #define COMBO_TERM 50
-#ifndef COMBO_SHOULD_TRIGGER // already defined in the k11 jis_encoder/rgb/config.h
+#ifndef COMBO_SHOULD_TRIGGER // may already be defined in the keyboard config.h
 #    define COMBO_SHOULD_TRIGGER
 #endif
 
@@ -61,5 +61,5 @@
 #undef MOUSEKEY_TIME_TO_MAX
 #define MOUSEKEY_TIME_TO_MAX 64
 
-// NB: keymap uses 14 layers (0..13), fits the default 16-bit layer_state_t.
-// If you go beyond 16 layers, add: #define LAYER_STATE_32BIT
+// NB: keymap uses 16 layers (0..15) = the limit of the default 16-bit layer_state_t.
+// Adding any layer requires: #define LAYER_STATE_32BIT
