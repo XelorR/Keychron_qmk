@@ -124,7 +124,7 @@ enum {
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
     KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
-    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME, \
+    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_SCLN, KC_ENT,  KC_ENT,  KC_HOME, \
     KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_D,          KC_V,    KC_V,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
     ROW4_HOLD)
 
