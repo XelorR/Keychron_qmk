@@ -46,8 +46,8 @@ enum layers {
 /* ========================================================================== */
 // Keychron wireless keycodes (BT_HST*, P2P4G, BAT_LVL, ...) occupy SAFE_RANGE..
 enum custom_keycodes {
-    LANG_US = NEW_SAFE_RANGE, // Ctrl+Shift+8
-    LANG_RU,                  // Ctrl+Shift+7
+    LANG_US = NEW_SAFE_RANGE, // switch OS to US (chord depends on g_lang_scheme)
+    LANG_RU,                  // switch OS to RU (chord depends on g_lang_scheme)
     TO_US_BASE,               // US + default BASE
     TO_RU_EXTRA,              // RU + default EXTRA
     CW_RU,                    // Caps Word that treats ;'[],.` as letters
@@ -56,10 +56,19 @@ enum custom_keycodes {
     JIGGLE,                   // mouse jiggler (jiggler.c): tap to start, any key stops
     BSPC_5,                   // 5x Backspace (encoder on MEDIA)
     MINS_5,                   // 5x minus     (encoder on MEDIA)
+    LNG_CSP,                  // OS language shortcut scheme: Ctrl+Space for both US and RU
+    LNG_CSF,                  // scheme: Ctrl+Shift+8 (US) / Ctrl+Shift+7 (RU), the default
+    LNG_WSP,                  // scheme: Win+Space for both US and RU
 };
 
-#define LANG_US_CHORD LCTL(LSFT(KC_8))
-#define LANG_RU_CHORD LCTL(LSFT(KC_7))
+// What the OS expects for switching the input language. Selected on MEDIA (left index
+// column: T / G / B positions). Kept in RAM only, so every power-up starts with the
+// default Ctrl+Shift+8 / Ctrl+Shift+7 configured on the main machines.
+typedef enum {
+    LANG_SCHEME_CTRL_SHIFT, // default: C-S-8 = US, C-S-7 = RU
+    LANG_SCHEME_CTRL_SPACE, // mobile / iPad / macOS: one toggle shortcut
+    LANG_SCHEME_WIN_SPACE,  // Windows machines with the stock toggle
+} lang_scheme_t;
 
 #define U_NA KC_NO // present but not available for use
 #define U_NU KC_NO // available but not used
@@ -197,12 +206,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_M,    KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
-    // Bottom-right row: Keychron wireless hosts (BT 1/2/3, 2.4G)
+    // Left index column: OS language shortcut scheme (T: Ctrl+Space, G: Ctrl+Shift+8/7
+    // default, B: Win+Space). Bottom-right row: Keychron wireless hosts (BT 1/2/3, 2.4G)
     [U_MEDIA] = K11_LAYOUT(
         ROW0_MEDIA,
-        _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             UG_TOGG, UG_NEXT, UG_HUEU, UG_SATU, UG_VALU, _______, _______,          _______,
-        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             U_NU,    KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, _______, _______, _______, _______,
-        _______, KC_DEL,  KC_ALGR, TD_FUN,  TD_MEDI, U_NA,    BAT_LVL, U_NU,    BT_HST1, BT_HST2, BT_HST3, P2P4G,   _______, _______, _______,
+        _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, LNG_CSP,          UG_TOGG, UG_NEXT, UG_HUEU, UG_SATU, UG_VALU, _______, _______,          _______,
+        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, LNG_CSF,          U_NU,    KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, _______, _______, _______, _______,
+        _______, KC_DEL,  KC_ALGR, TD_FUN,  TD_MEDI, LNG_WSP, BAT_LVL, U_NU,    BT_HST1, BT_HST2, BT_HST3, P2P4G,   _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             KC_MSTP, KC_MPLY, KC_MUTE, _______,                   _______, _______, _______),
 
     [U_NUM] = K11_LAYOUT(
@@ -509,6 +519,22 @@ static void send_chord(uint16_t kc) {
     unregister_code16(kc);
 }
 
+static lang_scheme_t g_lang_scheme = LANG_SCHEME_CTRL_SHIFT;
+
+static void send_lang(bool ru) {
+    switch (g_lang_scheme) {
+        case LANG_SCHEME_CTRL_SPACE:
+            send_chord(LCTL(KC_SPC));
+            break;
+        case LANG_SCHEME_WIN_SPACE:
+            send_chord(LGUI(KC_SPC));
+            break;
+        default:
+            send_chord(ru ? LCTL(LSFT(KC_7)) : LCTL(LSFT(KC_8)));
+            break;
+    }
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     bool pressed = record->event.pressed;
 
@@ -529,22 +555,31 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             if (pressed) jiggler_start();
             return false;
         case LANG_US:
-            if (pressed) send_chord(LANG_US_CHORD);
+            if (pressed) send_lang(false);
             return false;
         case LANG_RU:
-            if (pressed) send_chord(LANG_RU_CHORD);
+            if (pressed) send_lang(true);
             return false;
         case TO_US_BASE:
             if (pressed) {
-                send_chord(LANG_US_CHORD);
+                send_lang(false);
                 set_default(U_BASE);
             }
             return false;
         case TO_RU_EXTRA:
             if (pressed) {
-                send_chord(LANG_RU_CHORD);
+                send_lang(true);
                 set_default(U_EXTRA);
             }
+            return false;
+        case LNG_CSP:
+            if (pressed) g_lang_scheme = LANG_SCHEME_CTRL_SPACE;
+            return false;
+        case LNG_CSF:
+            if (pressed) g_lang_scheme = LANG_SCHEME_CTRL_SHIFT;
+            return false;
+        case LNG_WSP:
+            if (pressed) g_lang_scheme = LANG_SCHEME_WIN_SPACE;
             return false;
         case CW_RU:
             if (pressed) {
