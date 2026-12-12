@@ -140,6 +140,32 @@ Miryoku layers with an untouched core: BUTTON, NAV, MOUSE, MEDIA, NUM, SYM, FUN.
 
 ---
 
+## RGB layer indicator
+
+Only the keys under the resting fingers light up, in the colour of the active layer; every other key is dark. The palettes and hues are the same as on the X7S port (where two LEDs show the layer).
+
+| Default layer | Lit keys (qwerty positions) |
+|---------------|-----------------------------|
+| BASE, EXTRA (and every layer held on them) | A S D F + J K L ; |
+| GAME (and GMFN / FUN held on it) | E S D F + I J K L (two inverted T) |
+| TAP (gaming role, switch on "win") | W A S D |
+
+The keys follow the *default* layer (where the hands rest); the colour follows the highest active layer:
+
+- **EN** (BASE, TAP and anything held on them): greens, teals, cyans, blues. BASE is emerald green, TAP green.
+- **RU** (EXTRA, SHORTCUT, NAV_E / NUM_E / SYM_E, anything held on EXTRA): crimson, reds, oranges, ambers, yellow. Every RU hue is RU_BASE + (EN − EN_BASE) × 4/5.
+- **GAME** (GAME, GMFN, FUN held on GAME): washed-out pastels (pale green / yellow / pink).
+
+**Implementation.** A custom RGB Matrix effect (`rgb_matrix_user.inc`, `RGB_MATRIX_CUSTOM_USER = yes`), selected at power-up without writing EEPROM. Since it is an effect, the Keychron indicators (Caps Lock, low battery, BT / 2.4G host) still draw on top. `UG_TOGG` switches the backlight off completely; switching it on returns to the indicator. Brightness is the RGB Matrix value (`UG_VALU` / `UG_VALD`, encoder on NUM / SYM / FUN / GMFN). `UG_NEXT` leaves the effect until the next power-up.
+
+**Mouse jiggler.** Unchanged: while it runs, the whole board shows its rainbow; on stop the saved RGB state is restored, i.e. this indicator (or the backlight stays off if it was off).
+
+**Wireless hosts.** BT 1/2/3 and 2.4G are indicated on the keys that select them on MEDIA (qwerty M , . /, LED 51–54), not on the stock Keychron positions: `BT_INDCATION_LED_MATRIX_LIST` and `P24G_INDICATION_LED_MATRIX_INDEX` are overridden in `config.h`.
+
+Tuning: `led_en_hue[]`, `U_LED_EN_BASE` / `U_LED_RU_BASE`, `U_LED_PASTEL` and the `led_keys_*` position tables in `keymap.c`.
+
+---
+
 ## Mouse jiggler
 
 **Goal.** Keep the host from sleeping or locking the screen with the smallest possible movement. The cursor looks still, so an external mouse stays usable (unlike circular jigglers that keep the pointer moving all the time).

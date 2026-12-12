@@ -326,6 +326,104 @@ static layer_state_t overlay(layer_state_t s, uint8_t src, uint8_t ov, bool enab
     return s;
 }
 
+/* ========================================================================== */
+/* LED layer indicator (RGB Matrix effect, see rgb_matrix_user.inc)          */
+/* ========================================================================== */
+// Same palettes and hues as the X7S port (2 RGBLIGHT LEDs there), but on the K11
+// only the keys under the resting fingers light up, everything else stays dark:
+//   alpha / Miryoku layers (default BASE, EXTRA): qwerty A S D F + J K L ;
+//   GAME (and GMFN / FUN held on it):              qwerty E S D F + I J K L (two inverted T)
+//   TAP (gaming role, Mac/Win switch on "win"):    qwerty W A S D
+// The positions follow the *default* layer (where the hands rest); the colour
+// follows the highest active layer, exactly as on the X7S:
+//   EN   BASE / TAP and every layer held on top of them: greens, teals, cyans, blues
+//   RU   EXTRA, SHORTCUT, NAV_E / NUM_E / SYM_E (and anything held on EXTRA):
+//        crimson, reds, oranges, ambers, yellow; RU = RU_BASE + (EN - EN_BASE) * 4/5
+//   GAME GAME / GMFN / FUN held on GAME: washed-out pastels
+// Brightness = the RGB Matrix value (UG_VALU / UG_VALD, encoder). UG_TOGG switches
+// everything off; switching it back on returns to this effect (the mode is untouched).
+// The mouse jiggler is not affected: it runs its own full-board rainbow (solid colour mode)
+// and on stop restores the saved RGB state, i.e. this effect (or off, if it was off).
+#define U_LED_EN_BASE 112 // emerald green (about 158 deg), the anchor of the EN palette
+#define U_LED_RU_BASE 250 // crimson (about 352 deg), the anchor of the RU palette
+#define LED_RU_HUE(hue) ((uint8_t)(U_LED_RU_BASE + (((int)(hue) - U_LED_EN_BASE) * 4) / 5))
+#define U_LED_PASTEL 150  // saturation of the game palette
+
+enum led_fn { LF_TAP, LF_BASE, LF_MOUSE, LF_NAV, LF_MEDIA, LF_NUM, LF_BUTTON, LF_SYM, LF_FUN, LF_COUNT };
+
+// EN hues (RU follows from LED_RU_HUE). TAP is never shown under EXTRA.
+static const uint8_t led_en_hue[LF_COUNT] = {
+    [LF_TAP]    = 88,            // green
+    [LF_BASE]   = U_LED_EN_BASE, // emerald      | RU: crimson
+    [LF_MOUSE]  = 123,           // spring-teal  | RU: red
+    [LF_NAV]    = 133,           // teal-cyan    | RU: red-orange
+    [LF_MEDIA]  = 143,           // cyan         | RU: orange
+    [LF_NUM]    = 153,           // azure        | RU: amber-orange
+    [LF_BUTTON] = 162,           // sky blue     | RU: amber
+    [LF_SYM]    = 170,           // blue         | RU: amber-yellow
+    [LF_FUN]    = 178,           // royal blue   | RU: yellow
+};
+#define LED_HUE_GAME 85 // pale green
+#define LED_HUE_GMFN 43 // pale yellow
+#define LED_HUE_GFUN 0  // pale pink (FUN held on GAME)
+
+// Function of a layer, i.e. which colour it gets inside its palette
+static uint8_t led_fn_of(uint8_t layer) {
+    switch (layer) {
+        case U_TAP:    return LF_TAP;
+        case U_MOUSE:  return LF_MOUSE;
+        case U_NAV:
+        case U_NAV_E:  return LF_NAV;
+        case U_MEDIA:  return LF_MEDIA;
+        case U_NUM:
+        case U_NUM_E:  return LF_NUM;
+        case U_BUTTON: return LF_BUTTON;
+        case U_SYM:
+        case U_SYM_E:  return LF_SYM;
+        case U_FUN:    return LF_FUN;
+        default:       return LF_BASE; // BASE, EXTRA, SHORTCUT: the alpha layer of the palette
+    }
+}
+
+// Called every frame by the effect. Keeps V (brightness) as it is.
+void u_led_layer_hsv(hsv_t *hsv) {
+    uint8_t top = get_highest_layer(layer_state);
+    if (g_default_layer > top) top = g_default_layer; // default layers take part in the stack too
+    if (g_default_layer == U_GAME) {
+        hsv->h = top == U_GMFN ? LED_HUE_GMFN : (top == U_FUN ? LED_HUE_GFUN : LED_HUE_GAME);
+        hsv->s = U_LED_PASTEL;
+        return;
+    }
+    uint8_t en = led_en_hue[led_fn_of(top)];
+    hsv->h     = extra_is_default() ? LED_RU_HUE(en) : en;
+    hsv->s     = 255;
+}
+
+// Physical keys as matrix [row, col] of LAYOUT_73_jis; LED indices come from g_led_config
+//   row 1: Tab Q W E R T | Y U I O P ...   (cols 0..10)
+//   row 2: Esc A S D F G | H J K L ; ...   (cols 0..10)
+static const uint8_t led_keys_home[][2] = {{2, 1}, {2, 2}, {2, 3}, {2, 4}, {2, 7}, {2, 8}, {2, 9}, {2, 10}}; // ASDF JKL;
+static const uint8_t led_keys_game[][2] = {{1, 3}, {2, 2}, {2, 3}, {2, 4}, {1, 8}, {2, 7}, {2, 8}, {2, 9}};  // ESDF IJKL
+static const uint8_t led_keys_tap[][2]  = {{1, 2}, {2, 1}, {2, 2}, {2, 3}};                                  // WASD
+
+uint8_t u_led_finger_leds(uint8_t *out) {
+    const uint8_t(*keys)[2] = led_keys_home;
+    uint8_t count           = ARRAY_SIZE(led_keys_home);
+    if (g_default_layer == U_GAME) {
+        keys  = led_keys_game;
+        count = ARRAY_SIZE(led_keys_game);
+    } else if (g_default_layer == U_TAP) {
+        keys  = led_keys_tap;
+        count = ARRAY_SIZE(led_keys_tap);
+    }
+    uint8_t n = 0;
+    for (uint8_t i = 0; i < count; i++) {
+        uint8_t led = g_led_config.matrix_co[keys[i][0]][keys[i][1]];
+        if (led != NO_LED) out[n++] = led;
+    }
+    return n;
+}
+
 layer_state_t layer_state_set_user(layer_state_t state) {
     bool ex = extra_is_default();
     state   = overlay(state, U_NAV, U_NAV_E, ex);
@@ -357,6 +455,8 @@ layer_state_t default_layer_state_set_user(layer_state_t state) {
 
 void keyboard_post_init_user(void) {
     g_default_layer = get_highest_layer(default_layer_state);
+    // Layer indicator effect at every power-up (RAM only; on/off and brightness stay as saved)
+    rgb_matrix_mode_noeeprom(RGB_MATRIX_CUSTOM_MIRYOKU_LAYERS);
 }
 
 // Mod-tap hold is processed before the buffered letter, so the letter already

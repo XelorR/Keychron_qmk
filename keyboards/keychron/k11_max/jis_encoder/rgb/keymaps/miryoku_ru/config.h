@@ -63,3 +63,23 @@
 
 // NB: keymap uses 16 layers (0..15) = the limit of the default 16-bit layer_state_t.
 // Adding any layer requires: #define LAYER_STATE_32BIT
+
+/* ---------------- RGB layer indicator (see "LED layer indicator" in keymap.c) ---------------- */
+
+// The mouse jiggler (jiggler.c, unchanged) switches to its own full-board rainbow
+// (RGB_MATRIX_SOLID_COLOR) and on stop restores the saved mode, i.e. this indicator.
+
+/* ---------------- Wireless host indication on the MEDIA layer keys ---------------- */
+
+// Stock Keychron shows BT 1/2/3 and 2.4G on the stock Fn positions. In this keymap the
+// host keys sit on MEDIA, bottom-right row: BT_HST1 / BT_HST2 / BT_HST3 / P2P4G on
+// matrix [3,9] [3,10] [3,11] [3,12] = qwerty M , . /  ->  LED 51 52 53 54 (g_led_config, rgb.c)
+#ifdef P24G_INDICATION_LED_MATRIX_INDEX
+#    undef P24G_INDICATION_LED_MATRIX_INDEX
+#    define P24G_INDICATION_LED_MATRIX_INDEX 54
+#endif
+#ifdef BT_INDCATION_LED_MATRIX_LIST
+#    undef BT_INDCATION_LED_MATRIX_LIST
+#    define BT_INDCATION_LED_MATRIX_LIST \
+        { 51, 52, 53 }
+#endif
