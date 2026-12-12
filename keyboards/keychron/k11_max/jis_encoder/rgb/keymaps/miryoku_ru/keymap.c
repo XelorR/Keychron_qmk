@@ -342,12 +342,21 @@ static layer_state_t overlay(layer_state_t s, uint8_t src, uint8_t ov, bool enab
 //   GAME GAME / GMFN / FUN held on GAME: washed-out pastels
 // Brightness = the RGB Matrix value (UG_VALU / UG_VALD, encoder). UG_TOGG switches
 // everything off; switching it back on returns to this effect (the mode is untouched).
-// The mouse jiggler is not affected: it runs its own full-board rainbow (solid colour mode)
-// and on stop restores the saved RGB state, i.e. this effect (or off, if it was off).
+// Mouse jiggler: on Keychron boards that ship the "Digital Rain" effect it shows that
+// effect instead of its own full-board rainbow (see U_JIGGLER_EFFECT); on stop jiggler.c
+// restores the saved RGB state, i.e. this effect (or off, if it was off).
 #define U_LED_EN_BASE 112 // emerald green (about 158 deg), the anchor of the EN palette
 #define U_LED_RU_BASE 250 // crimson (about 352 deg), the anchor of the RU palette
 #define LED_RU_HUE(hue) ((uint8_t)(U_LED_RU_BASE + (((int)(hue) - U_LED_EN_BASE) * 4) / 5))
 #define U_LED_PASTEL 150  // saturation of the game palette
+
+// Jiggler effect: stock Keychron "Digital Rain" (green drops appear and fade out, the board
+// is never fully lit). Used only if the board firmware enables it; otherwise jiggler.c keeps
+// its own rainbow. jiggler.c is not modified: it saves the RGB state and starts its rainbow,
+// then only the mode is swapped (RAM only); its hue timer does not affect Digital Rain.
+#if defined(RGB_MATRIX_ENABLE) && defined(ENABLE_RGB_MATRIX_DIGITAL_RAIN) && defined(RGB_MATRIX_FRAMEBUFFER_EFFECTS) && !defined(JIGGLER_NO_RGB)
+#    define U_JIGGLER_EFFECT RGB_MATRIX_DIGITAL_RAIN
+#endif
 
 enum led_fn { LF_TAP, LF_BASE, LF_MOUSE, LF_NAV, LF_MEDIA, LF_NUM, LF_BUTTON, LF_SYM, LF_FUN, LF_COUNT };
 
@@ -455,8 +464,13 @@ layer_state_t default_layer_state_set_user(layer_state_t state) {
 
 void keyboard_post_init_user(void) {
     g_default_layer = get_highest_layer(default_layer_state);
-    // Layer indicator effect at every power-up (RAM only; on/off and brightness stay as saved)
-    rgb_matrix_mode_noeeprom(RGB_MATRIX_CUSTOM_MIRYOKU_LAYERS);
+    // Layer indicator as the stored mode. A RAM-only mode does not survive: Keychron code
+    // re-reads rgb_matrix_config from EEPROM (rgb_matrix_init() on transport change,
+    // LED_DRIVER_EECONFIG_RELOAD on wake). Written only if it differs; on/off and
+    // brightness stay as saved.
+    if (rgb_matrix_get_mode() != RGB_MATRIX_CUSTOM_MIRYOKU_LAYERS) {
+        rgb_matrix_mode(RGB_MATRIX_CUSTOM_MIRYOKU_LAYERS);
+    }
 }
 
 // Mod-tap hold is processed before the buffered letter, so the letter already
@@ -652,7 +666,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     switch (keycode) {
         case JIGGLE:
-            if (pressed) jiggler_start();
+            if (pressed) {
+                jiggler_start();
+#ifdef U_JIGGLER_EFFECT
+                rgb_matrix_mode_noeeprom(U_JIGGLER_EFFECT);
+#endif
+            }
             return false;
         case LANG_US:
             if (pressed) send_lang(false);

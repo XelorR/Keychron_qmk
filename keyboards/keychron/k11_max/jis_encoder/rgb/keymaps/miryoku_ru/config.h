@@ -66,8 +66,11 @@
 
 /* ---------------- RGB layer indicator (see "LED layer indicator" in keymap.c) ---------------- */
 
-// The mouse jiggler (jiggler.c, unchanged) switches to its own full-board rainbow
-// (RGB_MATRIX_SOLID_COLOR) and on stop restores the saved mode, i.e. this indicator.
+// Default mode after an EEPROM reset (it is also stored at power-up, see keymap.c)
+#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_CUSTOM_MIRYOKU_LAYERS
+
+// The mouse jiggler (jiggler.c, unchanged) shows the stock Keychron "Digital Rain" effect
+// (U_JIGGLER_EFFECT in keymap.c) and on stop restores the saved mode, i.e. this indicator.
 
 /* ---------------- Wireless host indication on the MEDIA layer keys ---------------- */
 
