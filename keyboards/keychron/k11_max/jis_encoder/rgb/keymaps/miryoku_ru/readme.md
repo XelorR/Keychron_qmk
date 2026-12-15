@@ -68,7 +68,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 **Implementation** (`config.h` and the functions in `keymap.c`)
 
-- **Chordal Hold**: a chord of fingers on the same hand is always a tap. The hand map is `chordal_hold_layout`: thumbs are `*` (either hand), the rest follow the physical half of the board (Alice split). Exception: `LT(BUTTON)` on Z and `/` as the **held** key bypasses Chordal Hold, so BUTTON works with one hand. As the **second** key of a chord they follow the normal rule (`Ctrl+Z` needs the Ctrl on the other hand).
+- **Chordal Hold**: a chord of fingers on the same hand is always a tap. The hand map is `chordal_hold_layout`: thumbs are `*` (either hand), the rest follow the physical half of the board (Alice split). Exception: `LT(BUTTON)` on the bottom-row left pinky key (X on BASE, Z on EXTRA) and `/` as the **held** key bypasses Chordal Hold, so BUTTON works with one hand. As the **second** key of a chord they follow the normal rule (`Ctrl+Z` needs the Ctrl on the other hand).
 - **Permissive Hold** for Ctrl, Alt, Gui, AltGr and thumbs. **Hold On Other Key Press** for Shift only (the hold fires as soon as another key is pressed).
 - **Tapping term per finger** (ms): index (Shift) 130; middle (Ctrl), ring (Alt), AltGr 160; pinky (Gui) and LT(BUTTON) 180; thumbs 150. Fallback 160.
 - **Flow Tap** (fast typing resolves to a tap), per finger (ms): index 120 (0 right after a thumb, so a capital after Space still works), middle 140, ring, pinky, AltGr, BUTTON 150, thumbs 0 (layers must engage right after typing). Applies only between letters, Space and the ЖЭХЪБЮЁ keys, and is off while Ctrl, Alt or Gui is held (a hotkey is in progress).
@@ -117,7 +117,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 | # | Layer | Notes |
 |---|-------|-------|
-| 0 | BASE | Colemak-DH, `'` instead of `;`, Miryoku HRM (GACS), LT thumbs, BUTTON on Z and / |
+| 0 | BASE | Colemak-DH Angle mod, `'` instead of `;`, Miryoku HRM (GACS), LT thumbs, BUTTON on X and / |
 | 1 | TAP | Plain QWERTY, no tap-hold; left Fn → MOUSE (hold), right Fn → Enter |
 | 2 | EXTRA | Plain QWERTY with `;` in place (Ж), same HRM / LT positions as BASE |
 | 3 | GAME | Default layer, entered by combo (see above). WASD shifted one column right, arrows on the right; Fn thumbs → GMFN / FUN |

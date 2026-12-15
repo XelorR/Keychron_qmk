@@ -1,6 +1,6 @@
 // Miryoku-RU keymap — reference implementation (Keychron K11 Max JIS, RGB, encoder).
 // This is the source of truth for the layout; other boards are ported from here.
-// Miryoku (Colemak-DH, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
+// Miryoku (Colemak-DH Angle mod, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
 // shortcuts by base positions, HRM with Chordal Hold / Flow Tap, gaming layers.
 // The Miryoku 3x5+3 core is board-independent; keys outside it are board extras.
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -21,7 +21,7 @@
 // GAME is a default layer, so it must sit below FUN / GMFN.
 // SHORTCUT must be above EXTRA but below every momentary layer.
 enum layers {
-    U_BASE,     // 0: Colemak-DH + HRM (OS: US)         <- switch "mac"
+    U_BASE,     // 0: Colemak-DH Angle + HRM (OS: US)   <- switch "mac"
     U_TAP,      // 1: QWERTY, no tap-hold (gaming)      <- switch "win"
     U_EXTRA,    // QWERTY + HRM (OS: RU -> ЙЦУКЕН)
     U_GAME,     // gaming (default layer, entered by combo)
@@ -133,13 +133,13 @@ enum {
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
 
-// Colemak-DH, ' instead of ; — used for BASE and SHORTCUT.
-// Right-half B (board extra) duplicates the key left of it: KC_V here.
+// Colemak-DH Angle mod (bottom-left row: X C D V Z), ' instead of ; — used for BASE and SHORTCUT.
+// Right-half B (board extra) duplicates the key left of it: KC_Z here.
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
     KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
     KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_SCLN, KC_ENT,  KC_ENT,  KC_HOME, \
-    KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_D,          KC_V,    KC_V,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
+    KC_LSFT, LT(U_BUTTON, KC_X), ALGR_T(KC_C),  KC_D,          KC_V,          KC_Z,    KC_Z,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
     ROW4_HOLD)
 
 // clang-format off
@@ -290,8 +290,9 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
 /* Chordal Hold handedness                                                    */
 /* ========================================================================== */
 // '*' = either hand: thumbs (layers from any side).
-// Z and / are L / R here on purpose: as the *other* key of a chord they must follow
-// the normal same-hand rule (Ctrl+Z from same-hand mod-taps stays a tap).
+// The LT(BUTTON) keys (left pinky on the bottom row, and /) are L / R here on purpose:
+// as the *other* key of a chord they must follow the normal same-hand rule
+// (Ctrl+Z from same-hand mod-taps stays a tap).
 // As the *held* key they are exempted in get_chordal_hold() below.
 // Non-Miryoku keys are assigned to the physical half they sit on (Alice split).
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = K11_LAYOUT(
