@@ -13,7 +13,7 @@ It is plain Miryoku with these changes:
 | 3 | Tap-hold tuning | Remove home row mod misfires during fast typing |
 | 4 | Keys outside the 3x5+3 core assigned | Make full use of bigger boards and the encoder; extras are optional |
 
-Everything added lives on combos and extra layers. If you disable the combos, you get native Miryoku without the language and gaming features, with all the native base layers (BASE, BUTTON, NAV, MOUSE, MEDIA, NUM, SYM, FUN). EXTRA stays an auxiliary layer, as it is upstream (and so does the modified TAP); both are reachable by tap dance. Without the combos only language switching and entering GAME are unreachable.
+Everything added lives on combos and extra layers. If you disable the combos, you get native Miryoku without the language and gaming features, with all the native base layers (BASE, BUTTON, NAV, MOUSE, MEDIA, NUM, SYM, FUN). EXTRA stays an auxiliary layer, as it is upstream (and so does the modified TAP); both are reachable by tap dance. Without the combos language switching, entering GAME and the letters Х Э Ъ Ё are unreachable.
 
 Build: `qmk compile -kb keychron/k11_max/jis_encoder/rgb -km miryoku_ru`
 
@@ -29,16 +29,9 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 - **The OS owns the language, the keyboard always sends US keycodes.** BASE (Colemak-DH, OS language US) is for Latin, EXTRA (QWERTY, OS language RU) is for Cyrillic: ЙЦУКЕН comes from the QWERTY positions.
 - **Language switching** sends separate chords for US and RU instead of a shared toggle, so a repeated press can never flip the language the wrong way. Default: `Ctrl+Shift+8` → US, `Ctrl+Shift+7` → RU. The scheme is selectable on MEDIA (left index column): T = `Ctrl+Space` (mobile, iPad, macOS), G = `Ctrl+Shift+8/7` (default), B = `Win+Space`. The choice lives in RAM only, so every power-up starts with the default.
-- **Language and layer combos** fire only when the alpha layer is on top (no momentary layer, no SHORTCUT); `COMBO_TERM` is 50 ms:
+- **Language and layer combos** (OS language, EXTRA / BASE switching) are listed with all other combos in the [Combos](#combos) table.
 
-  | Layer | Keys | Action |
-  |-------|------|--------|
-  | BASE | w + p | OS language US |
-  | BASE | l + y | OS language RU and EXTRA layer |
-  | EXTRA | w + r | OS language US and BASE layer |
-  | EXTRA | u + o | OS language RU |
-
-- **Ж Э Х Ъ Б Ю Ё.** On EXTRA, Ж is on `;` (right pinky home row, Gui mod-tap), Б and Ю on `,` and `.`. Х, Э, Ъ, Ё do not fit the 3x5 core, so they are combos (EXTRA only): `u + i` → `[` (х), `i + o` → `'` (э), `m + ,` → `]` (ъ), `, + .` → `` ` `` (ё). On boards with extra keys, `[ ] ' `` ` sit where they usually do.
+- **Ж Э Х Ъ Б Ю Ё.** On EXTRA, Ж is on `;` (right pinky home row, Gui mod-tap), Б and Ю on `,` and `.`. Х, Э, Ъ, Ё do not fit the 3x5 core, so they are combos (EXTRA only, see [Combos](#combos)). On boards with extra keys, `[ ] ' `` ` sit where they usually do.
 - **SHORTCUT layer** (a copy of BASE) turns on automatically while Ctrl, Alt or Gui is held on EXTRA (Shift and AltGr do not count). Shortcuts stay on the BASE positions in Russian too. A mod-tap hold is processed before the buffered letter, so the letter already resolves on SHORTCUT.
 - **Clipboard** on `Ctrl+Ins` / `Shift+Ins` (BUTTON layer): independent of the OS language.
 - **EXTRA overlays** (NAV_E, NUM_E, SYM_E) sit on top of NAV, NUM, SYM only when EXTRA is the current alpha layer. They swap in keycodes that produce the same symbol the layer shows under the RU OS layout: `;` → `Shift+4`, `.` → `/`, `:` → `Shift+6`. NAV_E also puts `CW_RU` in place of `CW_TOGG`.
@@ -53,8 +46,8 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 **Implementation**
 
-- **TAP** is plain QWERTY without tap-holds. It is the default layer on Windows (see the Mac/Win switch in block 4). The left Fn thumb (hold) gives MOUSE, the right one is Enter.
-- **GAME** is a separate default layer, entered by a combo on the top-row middle fingers: `f + u` on BASE, `e + i` on EXTRA and TAP (Colemak-DH and QWERTY positions). No tap-holds. The layer you entered from is remembered.
+- **TAP** on this board (row-staggered, Alice) is plain QWERTY without tap-holds, a gaming layer. It is the default layer on Windows (see the Mac/Win switch in block 4). The left Fn thumb (hold) gives MOUSE, the right one is Enter. **On ortholinear or column-staggered ports TAP is different**: Colemak-DH (matrix version) without mod-taps, as in Miryoku. It is a training layer without home row mods, not another game layer (see Porting).
+- **GAME** is a separate default layer, entered by a combo on the top-row middle fingers (see [Combos](#combos); Colemak-DH and QWERTY positions). No tap-holds. The layer you entered from is remembered.
 - **GAME layout.** WASD is shifted one column to the right (Shift and Ctrl under the pinky), arrows on the right as an inverted T. Thumbs: Alt, Space, GMFN on the left; Enter, Space, FUN on the right.
 - **GMFN** (gaming function layer, held with the left inner thumb on GAME): digits 1–9 under WASD, the QWERTY keys GAME hides (T, Y–P, G, H–;, B, N–/), PrintScreen and Caps Lock, media and volume.
 - **Leaving GAME**: hold GMFN and press the right inner thumb (`GAME_EXIT`). It returns to the alpha layer used before GAME.
@@ -106,6 +99,17 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 ### Porting to another board
 
+**Board type decides the Colemak-DH variant and the TAP layer.** This keymap is the source of truth, but its angle mod and its QWERTY TAP layer are for row-staggered boards only. Do not copy them to other board types:
+
+| | Row-staggered (incl. Alice, this board) | Ortholinear or column-staggered |
+|---|---|---|
+| Colemak-DH on BASE | **Angle mod**: bottom-left row `X C D V Z` | **Matrix version, no angle mod**: bottom-left row `Z X C D V` |
+| TAP layer | Plain QWERTY, no tap-hold, gaming | **Colemak-DH matrix without mod-taps**, as in Miryoku. A training layer without home row mods, not a second game layer |
+| Combo to leave TAP | not needed | **Both top-row pinky keys together** (qwerty-Q and qwerty-P physical positions) → BASE |
+| RGB keys on TAP | W A S D | **A R S T + N E I O** (home row under the fingers) |
+
+`LT(BUTTON)` stays on the physical bottom-row pinky keys: X on the angle mod, Z on the matrix version.
+
 1. Copy the Miryoku 3x5+3 core of every layer, the combos and all of `keymap.c` below the keymap.
 2. Map board extras by analogy; drop them on boards without extra keys.
 3. Rebuild `chordal_hold_layout` for the new matrix (thumbs `*`, the rest by physical half).
@@ -113,16 +117,37 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 ---
 
+## Combos
+
+All combos in one table. `COMBO_TERM` is 50 ms. A combo fires only when its alpha layer is on top (no momentary layer held, no SHORTCUT). Keys are named as printed on that layer: Colemak-DH letters on BASE, QWERTY letters on EXTRA and TAP.
+
+| Layer | Keys | Action | Group |
+|-------|------|--------|-------|
+| BASE | w + p | OS language US | Language |
+| BASE | l + y | OS language RU and EXTRA layer | Language |
+| BASE | f + u | enter GAME | Game |
+| EXTRA | w + r | OS language US and BASE layer | Language |
+| EXTRA | u + o | OS language RU | Language |
+| EXTRA | u + i | `[` (х) | Letter |
+| EXTRA | i + o | `'` (э) | Letter |
+| EXTRA | m + , | `]` (ъ) | Letter |
+| EXTRA | , + . | `` ` `` (ё) | Letter |
+| EXTRA, TAP | e + i | enter GAME | Game |
+
+Not on this board, required on ortholinear / column-staggered ports: the TAP → BASE combo (see [Porting](#porting-to-another-board)).
+
+---
+
 ## Layers
 
 | # | Layer | Notes |
 |---|-------|-------|
-| 0 | BASE | Colemak-DH Angle mod, `'` instead of `;`, Miryoku HRM (GACS), LT thumbs, BUTTON on X and / |
-| 1 | TAP | Plain QWERTY, no tap-hold; left Fn → MOUSE (hold), right Fn → Enter |
+| 0 | BASE | Colemak-DH **Angle mod (row-staggered boards only; ortho / col-staggered use the matrix version, see Porting)**, `'` instead of `;`, Miryoku HRM (GACS), LT thumbs, BUTTON on X and / |
+| 1 | TAP | Plain QWERTY, no tap-hold; left Fn → MOUSE (hold), right Fn → Enter. Ortho / col-staggered ports: Colemak-DH matrix without mod-taps instead (see Porting) |
 | 2 | EXTRA | Plain QWERTY with `;` in place (Ж), same HRM / LT positions as BASE |
 | 3 | GAME | Default layer, entered by combo (see above). WASD shifted one column right, arrows on the right; Fn thumbs → GMFN / FUN |
 | 4 | SHORTCUT | Copy of BASE. Turns on automatically while Ctrl, Alt or Gui is held on EXTRA |
-| 5 | BUTTON | Miryoku default, mirrored on both halves. Thumbs: mouse buttons |
+| 5 | BUTTON | Copy-paste and typical shortcuts for working together with the mouse: undo / cut / copy / paste / redo on the top and bottom letter rows, mirrored so either hand can press them while the other holds the mouse. Mods on the home row for Ctrl / Shift / Alt / Gui + click. Thumbs: mouse buttons. Copy and paste are `Ctrl+Ins` / `Shift+Ins` |
 | 6 | NAV | Miryoku, extra Del; F1–F12 on the number row |
 | 7 | NAV_E | Overlay for NAV+EXTRA: `CW_RU` instead of `CW_TOGG` |
 | 8 | MOUSE | Miryoku, extra Del, F1–F12 on the number row, `JIGGLE` on the qwerty-H position |
@@ -149,6 +174,7 @@ Only the keys under the resting fingers light up, in the colour of the active la
 | BASE, EXTRA (and every layer held on them) | A S D F + J K L ; |
 | GAME (and GMFN / FUN held on it) | E S D F + I J K L (two inverted T) |
 | TAP (gaming role, switch on "win") | W A S D |
+| TAP on ortho / col-staggered ports (training role) | A S D F + J K L ; positions, i.e. ARST + NEIO (as BASE) |
 
 The keys follow the *default* layer (where the hands rest); the colour follows the highest active layer:
 
