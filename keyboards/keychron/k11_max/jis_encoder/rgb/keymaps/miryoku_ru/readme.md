@@ -33,7 +33,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 - **Ж Э Х Ъ Б Ю Ё.** On EXTRA, Ж is on `;` (right pinky home row, Gui mod-tap), Б and Ю on `,` and `.`. Х, Э, Ъ, Ё do not fit the 3x5 core, so they are combos (EXTRA only, see [Combos](#combos)). On boards with extra keys, `[ ] ' `` ` sit where they usually do.
 - **SHORTCUT layer** (a copy of BASE) turns on automatically while Ctrl, Alt or Gui is held on EXTRA (Shift and AltGr do not count). Shortcuts stay on the BASE positions in Russian too. A mod-tap hold is processed before the buffered letter, so the letter already resolves on SHORTCUT.
-- **Clipboard** on `Ctrl+Ins` / `Shift+Ins` (BUTTON layer): independent of the OS language.
+- **Clipboard** on `Ctrl+Ins` / `Shift+Ins` (BUTTON layer): works similarly for terminals and other apps.
 - **EXTRA overlays** (NAV_E, NUM_E, SYM_E) sit on top of NAV, NUM, SYM only when EXTRA is the current alpha layer. They swap in keycodes that produce the same symbol the layer shows under the RU OS layout: `;` → `Shift+4`, `.` → `/`, `:` → `Shift+6`. NAV_E also puts `CW_RU` in place of `CW_TOGG`.
 - **Russian Caps Word (`CW_RU`)** treats `; ' [ ] , . `` ` `` (ЖЭХЪБЮЁ) as letters; digits, Backspace, Delete and underscore do not end it. `Shift + CW` gives Caps Lock (key overrides).
 - **Flow Tap** counts the ЖЭХЪБЮЁ positions as letters (see block 3).
@@ -105,7 +105,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 |---|---|---|
 | Colemak-DH on BASE | **Angle mod**: bottom-left row `X C D V Z` | **Matrix version, no angle mod**: bottom-left row `Z X C D V` |
 | TAP layer | Plain QWERTY, no tap-hold, gaming | **Colemak-DH matrix without mod-taps**, as in Miryoku. A training layer without home row mods, not a second game layer |
-| Combo to leave TAP | not needed | **Both top-row pinky keys together** (qwerty-Q and qwerty-P physical positions) → BASE |
+| Combo to leave TAP | not needed for keyboards with phisical mac/win switch | **Both top-row pinky keys together** (qwerty-Q and qwerty-P physical positions) → BASE |
 | RGB keys on TAP | W A S D | **A R S T + N E I O** (home row under the fingers) |
 
 `LT(BUTTON)` stays on the physical bottom-row pinky keys: X on the angle mod, Z on the matrix version.
