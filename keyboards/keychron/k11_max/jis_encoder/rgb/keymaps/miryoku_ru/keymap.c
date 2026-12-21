@@ -1,6 +1,6 @@
 // Miryoku-RU keymap — reference implementation (Keychron K11 Max JIS, RGB, encoder).
 // This is the source of truth for the layout; other boards are ported from here.
-// Miryoku (Colemak-DH Angle mod, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
+// Miryoku (Colemak-DH Angle mod + FAT Z, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
 // shortcuts by base positions, HRM with Chordal Hold / Flow Tap, gaming layers.
 // The Miryoku 3x5+3 core is board-independent; keys outside it are board extras.
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -120,7 +120,7 @@ enum {
 // K11 JIS rows (LAYOUT_73_jis): 16 / 14 / 15 / 15 / 13 keys.
 //   row 1: Tab | 5 Miryoku | 5 Miryoku | [ ] Del
 //   row 2: Esc | 5 Miryoku | 5 Miryoku | ' Enter Enter Home
-//   row 3: Shift | 5 Miryoku | right-half B (extra) | 5 Miryoku | RShift RShift Up
+//   row 3: LShift (pinky of the core, see Angle mod below) | 5 Miryoku | right-half B (extra) | 5 Miryoku | RShift RShift Up
 //   row 4: Ctrl Win Alt | 3 thumbs | 3 thumbs | RCtrl ← ↓ →
 // Thumbs: left = INT5 / left Space / left Fn; right = right Fn / right Space / INT4.
 
@@ -133,13 +133,16 @@ enum {
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
 
-// Colemak-DH Angle mod (bottom-left row: X C D V Z), ' instead of ; — used for BASE and SHORTCUT.
+// Angle mod + FAT Z (every layer except TAP): the bottom-left core row moves one key left,
+// so the pinky key is on LShift, and it is repeated on qwerty-B.
+// Colemak-DH: LShift Z | X C D V Z. LT(BUTTON) lives on LShift, the qwerty-B Z is a plain key.
+// ' instead of ; — used for BASE and SHORTCUT.
 // Right-half B (board extra) duplicates the key left of it: KC_Z here.
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
     KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
     KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_SCLN, KC_ENT,  KC_ENT,  KC_HOME, \
-    KC_LSFT, LT(U_BUTTON, KC_X), ALGR_T(KC_C),  KC_D,          KC_V,          KC_Z,    KC_Z,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
+    LT(U_BUTTON, KC_Z), ALGR_T(KC_X), KC_C,     KC_D,          KC_V,          KC_Z,    KC_Z,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
     ROW4_HOLD)
 
 // clang-format off
@@ -156,12 +159,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LCTL, U_CMD,   U_WIN,   U_ALT,   KC_SPC,  MO(U_MOUSE),      KC_ENT,       KC_SPC,  KC_RALT, U_CMD,                     KC_LEFT, KC_DOWN, KC_RGHT),
 
     // Plain QWERTY with ; in place (= Ж in ЙЦУКЕН). Same HRM / LT positions as BASE.
+    // Angle mod + FAT Z: LShift Я | Ч С М И Я (right-half B is Я too).
     // Extras as on a QWERTY board: ` [ ] ' give Ё Х Ъ Э at their usual places.
     [U_EXTRA] = K11_LAYOUT(
         ROW0_NUM,
         KC_TAB,  KC_Q,               KC_W,          KC_E,          KC_R,          KC_T,             KC_Y,     KC_U,          KC_I,          KC_O,           KC_P,                  KC_LBRC, KC_RBRC,          KC_DEL,
         KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_S),  LCTL_T(KC_D),  LSFT_T(KC_F),  KC_G,             KC_H,     LSFT_T(KC_J),  LCTL_T(KC_K),  LALT_T(KC_L),   LGUI_T(KC_SCLN),       KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME,
-        KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_V,          KC_B,    KC_B,    KC_N,     KC_M,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP,
+        LT(U_BUTTON, KC_Z), ALGR_T(KC_X), KC_C,     KC_V,          KC_B,          KC_Z,    KC_Z,    KC_N,     KC_M,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP,
         ROW4_HOLD),
 
     // Core: WASD-style left hand shifted one column right, arrows on the right.
@@ -170,26 +174,26 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,             KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE,
         _______, KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,             U_NA,    U_NA,    KC_UP,   U_NA,    KC_TAB,  KC_LBRC, KC_RBRC,          KC_DEL,
         KC_CAPS, KC_LSFT, KC_A,    KC_S,    KC_D,    KC_F,             U_NA,    KC_LEFT, KC_DOWN, KC_RGHT, KC_RSFT, KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME,
-        _______, KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_V,    U_NA,    U_NA,    U_NA,    U_NA,    KC_RCTL, KC_RSFT, KC_RSFT, KC_UP,
+        KC_LCTL, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_B,    U_NA,    U_NA,    U_NA,    U_NA,    KC_RCTL, KC_RSFT, KC_RSFT, KC_UP,
         _______, U_CMD,   U_WIN,   KC_LALT, KC_SPC,  MO(U_GMFN),       KC_ENT,  KC_SPC,  MO(U_FUN), U_CMD,                   KC_LEFT, KC_DOWN, KC_RGHT),
 
     // Switched on automatically while Ctrl / Alt / Gui is held on EXTRA
     [U_SHORTCUT] = LAYER_BASE,
 
     // Miryoku default: undo / cut / copy / paste / redo (mirrored on both halves,
-    // so hold Z or / and press with the opposite hand), mods on the home row
+    // so hold LShift or / and press with the opposite hand), mods on the home row
     [U_BUTTON] = K11_LAYOUT(
         ROW0_TRNS,
         _______, U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,            U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
         _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
-        _______, U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,   _______, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______, _______,
+        U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,   U_UND,   _______, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______, _______,
         _______, _______, _______, MS_BTN3, MS_BTN1, MS_BTN2,          MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
     [U_NAV] = K11_LAYOUT(
         ROW0_FKEYS,
         _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
         _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             CW_TOGG, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, U_NU,    U_NU,    _______, _______,
-        _______, KC_DEL,  KC_ALGR, TD_NUM,  TD_NAV,  U_NA,    BAT_LVL, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  U_NU,    U_NU,    _______,
+        KC_DEL,  KC_ALGR, TD_NUM,  TD_NAV,  U_NA,    KC_DEL,  BAT_LVL, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  U_NU,    U_NU,    _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             KC_ENT,  KC_BSPC, KC_DEL,  _______,                   _______, _______, _______),
 
     [U_NAV_E] = K11_LAYOUT(
@@ -203,7 +207,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ROW0_FKEYS,
         KC_J,    TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
         KC_I,    KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             JIGGLE,  MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______, _______, _______, _______,
-        KC_M,    KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
+        KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    KC_DEL,  BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
     // Left index column: OS language shortcut scheme (T: Ctrl+Space, G: Ctrl+Shift+8/7
@@ -212,14 +216,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ROW0_MEDIA,
         _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, LNG_CSP,          UG_TOGG, UG_NEXT, UG_HUEU, UG_SATU, UG_VALU, _______, _______,          _______,
         _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, LNG_CSF,          U_NU,    KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, _______, _______, _______, _______,
-        _______, KC_DEL,  KC_ALGR, TD_FUN,  TD_MEDI, LNG_WSP, BAT_LVL, U_NU,    BT_HST1, BT_HST2, BT_HST3, P2P4G,   _______, _______, _______,
+        KC_DEL,  KC_ALGR, TD_FUN,  TD_MEDI, LNG_WSP, KC_DEL,  BAT_LVL, U_NU,    BT_HST1, BT_HST2, BT_HST3, P2P4G,   _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             KC_MSTP, KC_MPLY, KC_MUTE, _______,                   _______, _______, _______),
 
     [U_NUM] = K11_LAYOUT(
         ROW0_MEDIA,
         _______, KC_LBRC, KC_7,    KC_8,    KC_9,    KC_RBRC,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
         KC_NUBS, KC_SCLN, KC_4,    KC_5,    KC_6,    KC_EQL,           U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
-        _______, KC_GRV,  KC_1,    KC_2,    KC_3,    KC_BSLS, BAT_LVL, U_NA,    TD_NUM,  TD_NAV,  KC_ALGR, KC_DEL,  _______, _______, _______,
+        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_BSLS, KC_GRV,  BAT_LVL, U_NA,    TD_NUM,  TD_NAV,  KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_DOT,  KC_0,    KC_MINS,          U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
 
     // RU layout: Shift+4 = ;  and  / = .
@@ -234,7 +238,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ROW0_MEDIA,
         _______, KC_LCBR, KC_AMPR, KC_ASTR, KC_LPRN, KC_RCBR,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
         S(KC_NUBS), KC_COLN, KC_DLR, KC_PERC, KC_CIRC, KC_PLUS,        U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
-        _______, KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, BAT_LVL, U_NA,    TD_SYM,  TD_MOUS, KC_ALGR, KC_DEL,  _______, _______, _______,
+        KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, KC_TILD, BAT_LVL, U_NA,    TD_SYM,  TD_MOUS, KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_LPRN, KC_RPRN, KC_UNDS,          U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
 
     // RU layout: Shift+6 = :
@@ -249,7 +253,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ROW0_MEDIA,
         _______, KC_F12,  KC_F7,   KC_F8,   KC_F9,   KC_PSCR,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
         _______, KC_F11,  KC_F4,   KC_F5,   KC_F6,   KC_SCRL,          U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
-        _______, KC_F10,  KC_F1,   KC_F2,   KC_F3,   KC_PAUS, BAT_LVL, U_NA,    TD_FUN,  TD_MEDI, KC_ALGR, KC_DEL,  _______, _______, _______,
+        KC_F10,  KC_F1,   KC_F2,   KC_F3,   KC_PAUS, KC_F10,  BAT_LVL, U_NA,    TD_FUN,  TD_MEDI, KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_APP,  KC_SPC,  KC_TAB,           U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
 
     // Held from GAME (left Fn). Core: numpad 1-9 under WASD + the QWERTY keys GAME hides.
@@ -258,7 +262,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_GRV,  KC_6,    KC_7,    KC_8,    KC_9,    KC_0,             KC_F6,   KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG,
         _______, KC_ESC,  KC_7,    KC_8,    KC_9,    KC_T,             KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    _______, _______,          _______,
         KC_J,    KC_I,    KC_4,    KC_5,    KC_6,    KC_G,             KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT, _______, _______, _______,
-        _______, KC_M,    KC_1,    KC_2,    KC_3,    KC_B,    BAT_LVL, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, _______, _______, _______,
+        KC_M,    KC_1,    KC_2,    KC_3,    KC_B,    KC_M,    BAT_LVL, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, _______, _______, _______,
         _______, _______, _______, KC_PSCR, KC_CAPS, _______,          GAME_EXIT, U_NA,  U_NA,    _______,                   _______, _______, _______),
 };
 
@@ -290,7 +294,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
 /* Chordal Hold handedness                                                    */
 /* ========================================================================== */
 // '*' = either hand: thumbs (layers from any side).
-// The LT(BUTTON) keys (left pinky on the bottom row, and /) are L / R here on purpose:
+// The LT(BUTTON) keys (LShift and /) are L / R here on purpose:
 // as the *other* key of a chord they must follow the normal same-hand rule
 // (Ctrl+Z from same-hand mod-taps stays a tap).
 // As the *held* key they are exempted in get_chordal_hold() below.
@@ -743,8 +747,8 @@ typedef enum {
     F_RING,   // Alt
     F_MIDDLE, // Ctrl
     F_INDEX,  // Shift
-    F_ALGR,   // AltGr on X / .
-    F_BUTTON, // LT(BUTTON) on Z / /
+    F_ALGR,   // AltGr on qwerty-Z / .
+    F_BUTTON, // LT(BUTTON) on LShift / /
     F_THUMB,
 } tap_hold_kind_t;
 
@@ -870,13 +874,14 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_
 /* ========================================================================== */
 /* Chordal Hold exceptions                                                    */
 /* ========================================================================== */
-// LT(BUTTON) on Z and /:
+// LT(BUTTON) on LShift and /:
 //  * held, then any key: Chordal Hold is bypassed, so the layer can be used
-//    with the same hand (hold Z, press the key under X/C/V/... on BUTTON).
+//    with the same hand (hold LShift, press any key of the bottom row on BUTTON).
 //    The hold itself is still decided by Permissive Hold / the tapping term,
-//    so a fast roll Z -> x is still typed as "zx".
+//    so a fast roll z -> x is still typed as "zx".
 //  * pressed as the second key of a chord (mod-tap held, then Z): normal rule,
-//    same-hand mod-tap + Z = tap, so Ctrl+Z needs the opposite-hand Ctrl.
+//    same-hand mod-tap + LShift = tap, so Ctrl+Z from LShift needs the
+//    opposite-hand Ctrl (the qwerty-B Z is a plain key).
 bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
                       uint16_t other_keycode, keyrecord_t *other_record) {
     if (kind_of(tap_hold_keycode) == F_BUTTON) {
