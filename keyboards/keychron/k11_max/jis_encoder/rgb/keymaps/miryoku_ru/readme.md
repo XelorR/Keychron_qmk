@@ -81,7 +81,8 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 **Implementation** (Keychron K11 Max JIS, `LAYOUT_73_jis`)
 
 - **What is beyond the core**: number row, Tab/Esc/Shift/Ctrl column, `[ ] '`, arrows, Home, `BAT_LVL`, media row, encoder. The extra B on the right half (Alice) duplicates the key to its left.
-- **Top row above the letters**: a media row on MEDIA (brightness, Task View, My Computer, backlight, player, volume), ANSI shifted symbols ``~ ! @ # $ % ^ & * ( ) _ +`` on NUM and SYM (from `` ` `` to `=`; with the RU OS layout they type `Ё ! " № ; % : ? * ( ) _ +`), F1–F12 on NAV and MOUSE, F13–F24 on FUN (same keys as F1–F12, `1` to `=`; free for global hotkeys, but macOS only knows up to F20, and `F18` with Alt or Gui is also sent by the retro tapping neutralizer), transparent on BUTTON (the number row from the layer below shows through).
+- **Top row above the letters**: a media row on MEDIA (brightness, Task View, My Computer, backlight, player, volume), ANSI shifted symbols ``~ ! @ # $ % ^ & * ( ) _ +`` on NAV, MOUSE, NUM and SYM (from `` ` `` to `=`; with the RU OS layout they type `Ё ! " № ; % : ? * ( ) _ +`), F13–F24 on FUN (same keys as F1–F12, `1` to `=`; free for global hotkeys, but macOS only knows up to F20, and `F18` with Alt or Gui is also sent by the retro tapping neutralizer), transparent on BUTTON (the number row from the layer below shows through).
+- **Keys right of the core** on NAV, MOUSE, NUM and SYM: `[` `]` positions give `{` `}`, `'` gives `"`, the backslash key (left of Enter, Enter on BASE) gives `|`. With the RU OS layout they type `Х Ъ Э /`.
 - **Mac/Win** (Keychron hardware switch) selects the default layer:
 
   | Switch | Default layer |
@@ -180,13 +181,13 @@ Not on this board, required on ortholinear / column-staggered ports: the TAP →
 | 3 | GAME | Default layer, entered by combo (see above). WASD shifted one column right, arrows on the right; Fn thumbs → GMFN / FUN |
 | 4 | SHORTCUT | Copy of BASE. Turns on automatically while Ctrl, Alt or Gui is held on EXTRA |
 | 5 | BUTTON | Copy-paste and typical shortcuts for working together with the mouse: undo / cut / copy / paste / redo on the top and bottom letter rows, mirrored so either hand can press them while the other holds the mouse. Mods on the home row for Ctrl / Shift / Alt / Gui + click. Thumbs: mouse buttons. Copy and paste are `Ctrl+Ins` / `Shift+Ins` |
-| 6 | NAV | Miryoku, extra Del; F1–F12 on the number row |
+| 6 | NAV | Miryoku, extra Del; shifted symbols on the number row and right of the core |
 | 7 | NAV_E | Overlay for NAV+EXTRA: `CW_RU` instead of `CW_TOGG` |
-| 8 | MOUSE | Miryoku, extra Del, F1–F12 on the number row, `JIGGLE` on the qwerty-H position |
+| 8 | MOUSE | Miryoku, extra Del, shifted symbols on the number row and right of the core, `JIGGLE` on the qwerty-H position |
 | 9 | MEDIA | Miryoku, extra Del; BT 1/2/3 and 2.4G on the bottom-right row; language scheme on the left index column |
-| 10 | NUM | Miryoku, extra Del; shifted symbols on the number row |
+| 10 | NUM | Miryoku, extra Del; shifted symbols on the number row and right of the core |
 | 11 | NUM_E | Overlay for NUM+EXTRA: `;` → `$`, `.` → `/` |
-| 12 | SYM | Miryoku, extra Del; shifted symbols on the number row |
+| 12 | SYM | Miryoku, extra Del; shifted symbols on the number row and right of the core |
 | 13 | SYM_E | Overlay for SYM+EXTRA: `:` → `^` |
 | 14 | FUN | Miryoku, extra Del; F13–F24 on the number row |
 | 15 | GMFN | Gaming function layer (held on GAME); right Fn = back to the alpha layer used before GAME |

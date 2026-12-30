@@ -128,9 +128,8 @@ enum {
     LT(U_MEDIA, KC_ESC), LT(U_NAV, KC_SPC), LT(U_MOUSE, KC_TAB), LT(U_SYM, KC_ENT), LT(U_NUM, KC_BSPC), LT(U_FUN, KC_DEL)
 
 #define ROW0_NUM   KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE
-#define ROW0_FKEYS KC_GRV,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______, _______, UG_TOGG
 #define ROW0_FHIGH _______, KC_F13,  KC_F14,  KC_F15,  KC_F16,  KC_F17,  KC_F18,  KC_F19,  KC_F20,  KC_F21,  KC_F22,  KC_F23,  KC_F24,  _______, _______, UG_TOGG
-// ANSI shifted number row (NUM, SYM). Sent as US keycodes, so under the RU OS layout: Ё ! " № ; % : ? * ( ) _ +
+// ANSI shifted number row (NAV, MOUSE, NUM, SYM). Sent as US keycodes, so under the RU OS layout: Ё ! " № ; % : ? * ( ) _ +
 #define ROW0_SHIFT KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_UNDS, KC_PLUS, _______, _______, UG_TOGG
 #define ROW0_MEDIA _______, KC_BRID, KC_BRIU, U_MCTL,  U_MYCM,  UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
@@ -204,9 +203,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, MS_BTN3, MS_BTN1, MS_BTN2,          MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
     [U_NAV] = K11_LAYOUT(
-        ROW0_FKEYS,
-        _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
-        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             CW_TOGG, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, U_NU,    U_NU,    _______, _______,
+        ROW0_SHIFT,
+        _______, TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   KC_LCBR, KC_RCBR,          _______,
+        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             CW_TOGG, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_DQUO,    KC_PIPE,    _______, _______,
         _______, KC_DEL,  KC_ALGR, TD_NUM,  TD_NAV,  U_NA,    BAT_LVL, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  U_NU,    U_NU,    _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             KC_ENT,  KC_BSPC, KC_DEL,  _______,                   _______, _______, _______),
 
@@ -218,9 +217,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______, _______, _______,          _______, _______, _______, _______,                   _______, _______, _______),
 
     [U_MOUSE] = K11_LAYOUT(
-        ROW0_FKEYS,
-        KC_J,    TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   _______, _______,          _______,
-        KC_I,    KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             JIGGLE,  MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______, _______, _______, _______,
+        ROW0_SHIFT,
+        KC_J,    TD_BOOT, TD_TAP,  TD_EXTR, TD_BASE, U_NA,             U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   KC_LCBR, KC_RCBR,          _______,
+        KC_I,    KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, U_NA,             JIGGLE,  MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, KC_DQUO, KC_PIPE, _______, _______,
         KC_M,    KC_DEL,  KC_ALGR, TD_SYM,  TD_MOUS, U_NA,    BAT_LVL, U_NU,    MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______, _______, _______,
         _______, _______, _______, U_NA,    U_NA,    U_NA,             MS_BTN2, MS_BTN1, MS_BTN3, _______,                   _______, _______, _______),
 
@@ -235,8 +234,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [U_NUM] = K11_LAYOUT(
         ROW0_SHIFT,
-        _______, KC_LBRC, KC_7,    KC_8,    KC_9,    KC_RBRC,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
-        KC_NUBS, KC_SCLN, KC_4,    KC_5,    KC_6,    KC_EQL,           U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
+        _______, KC_LBRC, KC_7,    KC_8,    KC_9,    KC_RBRC,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, KC_LCBR, KC_RCBR,          _______,
+        KC_NUBS, KC_SCLN, KC_4,    KC_5,    KC_6,    KC_EQL,           U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_DQUO, KC_PIPE, _______, _______,
         _______, KC_GRV,  KC_1,    KC_2,    KC_3,    KC_BSLS, BAT_LVL, U_NA,    TD_NUM,  TD_NAV,  KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_DOT,  KC_0,    KC_MINS,          U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
 
@@ -250,8 +249,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [U_SYM] = K11_LAYOUT(
         ROW0_SHIFT,
-        _______, KC_LCBR, KC_AMPR, KC_ASTR, KC_LPRN, KC_RCBR,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
-        S(KC_NUBS), KC_COLN, KC_DLR, KC_PERC, KC_CIRC, KC_PLUS,        U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
+        _______, KC_LCBR, KC_AMPR, KC_ASTR, KC_LPRN, KC_RCBR,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, KC_LCBR, KC_RCBR,          _______,
+        S(KC_NUBS), KC_COLN, KC_DLR, KC_PERC, KC_CIRC, KC_PLUS,        U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_DQUO, KC_PIPE, _______, _______,
         _______, KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, BAT_LVL, U_NA,    TD_SYM,  TD_MOUS, KC_ALGR, KC_DEL,  _______, _______, _______,
         _______, _______, _______, KC_LPRN, KC_RPRN, KC_UNDS,          U_NA,    U_NA,    U_NA,    _______,                   _______, _______, _______),
 
