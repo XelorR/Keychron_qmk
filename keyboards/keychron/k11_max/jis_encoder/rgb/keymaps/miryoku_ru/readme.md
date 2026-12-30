@@ -103,28 +103,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 ### Porting to another board
 
-**Board type decides the TAP layer.** This keymap is the source of truth, but its QWERTY TAP layer is for row-staggered boards only:
-
-| | Row-staggered (incl. Alice, this board) | Ortholinear or column-staggered |
-|---|---|---|
-| TAP layer | Plain QWERTY, no tap-hold, gaming | **Colemak without mod-taps**, as in Miryoku. A training layer without home row mods, not a second game layer |
-| Combo to leave TAP | not needed for keyboards with a physical mac/win switch | **Both top-row pinky keys together** (qwerty-Q and qwerty-P physical positions) → BASE |
-| RGB keys on TAP | W A S D | **A R S T + N E I O** (home row under the fingers) |
-
-No angle mod is used on any board: the bottom-left row is `Z X C V B` on the qwerty-Z to qwerty-B positions.
-
-**`;` and `'` depend on the board.** Miryoku puts `'` in the core in place of `;`. That swap is only needed on an ortholinear or column-staggered board that has no extra key for `'` next to the right pinky:
-
-| Board | Right pinky, top row (core) | `'` | `` ` `` |
-|-------|-----------------------------|-----|-----|
-| Row-staggered, incl. Alice (this board) | `;` | its own key | its own key |
-| Ortho / col-staggered, core keys only | `'` (swapped with `;`) | in the core | on layers |
-| Ortho / col-staggered with outer keys (e.g. the side "ears" of Totem) | `;` | right outer key | left outer key |
-
-1. Copy the Miryoku 3x5+3 core of every layer, the combos and all of `keymap.c` below the keymap.
-2. Map board extras by analogy; drop them on boards without extra keys.
-3. Rebuild `chordal_hold_layout` for the new matrix (thumbs `*`, the rest by physical half).
-4. Keep the layer order: default layers below momentary ones, SHORTCUT above EXTRA.
+See [PORTING.md](PORTING.md): rules for thumb-cluster boards, ordinary keyboards without one, and 40%, written so that an AI agent can follow them.
 
 ---
 
