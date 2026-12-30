@@ -130,6 +130,8 @@ enum {
 #define ROW0_NUM   KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE
 #define ROW0_FKEYS KC_GRV,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______, _______, UG_TOGG
 #define ROW0_FHIGH _______, KC_F13,  KC_F14,  KC_F15,  KC_F16,  KC_F17,  KC_F18,  KC_F19,  KC_F20,  KC_F21,  KC_F22,  KC_F23,  KC_F24,  _______, _______, UG_TOGG
+// ANSI shifted number row (NUM, SYM). Sent as US keycodes, so under the RU OS layout: Ё ! " № ; % : ? * ( ) _ +
+#define ROW0_SHIFT KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_UNDS, KC_PLUS, _______, _______, UG_TOGG
 #define ROW0_MEDIA _______, KC_BRID, KC_BRIU, U_MCTL,  U_MYCM,  UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
@@ -232,7 +234,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, U_NA,    U_NA,    U_NA,             KC_MSTP, KC_MPLY, KC_MUTE, _______,                   _______, _______, _______),
 
     [U_NUM] = K11_LAYOUT(
-        ROW0_MEDIA,
+        ROW0_SHIFT,
         _______, KC_LBRC, KC_7,    KC_8,    KC_9,    KC_RBRC,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
         KC_NUBS, KC_SCLN, KC_4,    KC_5,    KC_6,    KC_EQL,           U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
         _______, KC_GRV,  KC_1,    KC_2,    KC_3,    KC_BSLS, BAT_LVL, U_NA,    TD_NUM,  TD_NAV,  KC_ALGR, KC_DEL,  _______, _______, _______,
@@ -247,7 +249,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, KC_SLSH, _______, _______,          _______, _______, _______, _______,                   _______, _______, _______),
 
     [U_SYM] = K11_LAYOUT(
-        ROW0_MEDIA,
+        ROW0_SHIFT,
         _______, KC_LCBR, KC_AMPR, KC_ASTR, KC_LPRN, KC_RCBR,          U_NA,    TD_BASE, TD_EXTR, TD_TAP,  TD_BOOT, _______, _______,          _______,
         S(KC_NUBS), KC_COLN, KC_DLR, KC_PERC, KC_CIRC, KC_PLUS,        U_NA,    KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, _______, _______, _______, _______,
         _______, KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, BAT_LVL, U_NA,    TD_SYM,  TD_MOUS, KC_ALGR, KC_DEL,  _______, _______, _______,
