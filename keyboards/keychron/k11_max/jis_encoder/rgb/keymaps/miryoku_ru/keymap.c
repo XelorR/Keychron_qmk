@@ -1,6 +1,6 @@
 // Miryoku-RU keymap — reference implementation (Keychron K11 Max JIS, RGB, encoder).
 // This is the source of truth for the layout; other boards are ported from here.
-// Miryoku (plain Colemak instead of the default Colemak-DH, ' instead of ;) + QWERTY "extra" for ЙЦУКЕН,
+// Miryoku (plain Colemak instead of the default Colemak-DH) + QWERTY "extra" for ЙЦУКЕН,
 // shortcuts by base positions, HRM with Chordal Hold / Flow Tap, gaming layers.
 // The Miryoku 3x5+3 core is board-independent; keys outside it are board extras.
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -134,7 +134,8 @@ enum {
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
 
-// Alpha layer, ' instead of ; — used for BASE and SHORTCUT. Exactly one LAYER_BASE must be
+// Alpha layer, used for BASE and SHORTCUT. ; and ' are not swapped: the board has its own ' key.
+// Exactly one LAYER_BASE must be
 // active. To switch, comment one block out and uncomment the other. See readme,
 // "Using your own alpha layout".
 // Right-half B (board extra) duplicates the key left of it.
@@ -142,8 +143,8 @@ enum {
 // Colemak (active). Miryoku defaults to Colemak-DH.
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
-    KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_G,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
-    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_D,             KC_H,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_SCLN, KC_ENT,  KC_ENT,  KC_HOME, \
+    KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_G,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_SCLN,               KC_LBRC, KC_RBRC,          KC_DEL, \
+    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_D,             KC_H,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME, \
     KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_V,          KC_B,    KC_B,    KC_K,     KC_M,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
     ROW4_HOLD)
 
@@ -151,8 +152,8 @@ enum {
 /*
 #define LAYER_BASE K11_LAYOUT( \
     ROW0_NUM, \
-    KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_QUOT,               KC_LBRC, KC_RBRC,          KC_DEL, \
-    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_SCLN, KC_ENT,  KC_ENT,  KC_HOME, \
+    KC_TAB,  KC_Q,               KC_W,          KC_F,          KC_P,          KC_B,             KC_J,     KC_L,          KC_U,          KC_Y,           KC_SCLN,               KC_LBRC, KC_RBRC,          KC_DEL, \
+    KC_ESC,  LGUI_T(KC_A),       LALT_T(KC_R),  LCTL_T(KC_S),  LSFT_T(KC_T),  KC_G,             KC_M,     LSFT_T(KC_N),  LCTL_T(KC_E),  LALT_T(KC_I),   LGUI_T(KC_O),          KC_QUOT, KC_ENT,  KC_ENT,  KC_HOME, \
     KC_LSFT, LT(U_BUTTON, KC_Z), ALGR_T(KC_X),  KC_C,          KC_D,          KC_V,    KC_V,    KC_K,     KC_H,          KC_COMM,       ALGR_T(KC_DOT), LT(U_BUTTON, KC_SLSH), KC_RSFT, KC_RSFT, KC_UP, \
     ROW4_HOLD)
 */

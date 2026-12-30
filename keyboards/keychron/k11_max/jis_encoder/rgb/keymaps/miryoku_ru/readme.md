@@ -112,6 +112,14 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 No angle mod is used on any board: the bottom-left row is `Z X C V B` on the qwerty-Z to qwerty-B positions.
 
+**`;` and `'` depend on the board.** Miryoku puts `'` in the core in place of `;`. That swap is only needed on an ortholinear or column-staggered board that has no extra key for `'` next to the right pinky:
+
+| Board | Right pinky, top row (core) | `'` | `` ` `` |
+|-------|-----------------------------|-----|-----|
+| Row-staggered, incl. Alice (this board) | `;` | its own key | its own key |
+| Ortho / col-staggered, core keys only | `'` (swapped with `;`) | in the core | on layers |
+| Ortho / col-staggered with outer keys (e.g. the side "ears" of Totem) | `;` | right outer key | left outer key |
+
 1. Copy the Miryoku 3x5+3 core of every layer, the combos and all of `keymap.c` below the keymap.
 2. Map board extras by analogy; drop them on boards without extra keys.
 3. Rebuild `chordal_hold_layout` for the new matrix (thumbs `*`, the rest by physical half).
@@ -166,7 +174,7 @@ Not on this board, required on ortholinear / column-staggered ports: the TAP →
 
 | # | Layer | Notes |
 |---|-------|-------|
-| 0 | BASE | Colemak (not the Miryoku default), `'` instead of `;`, Miryoku HRM (GACS), LT thumbs, BUTTON on Z and / |
+| 0 | BASE | Colemak (not the Miryoku default), `;` and `'` as in standard Colemak (see Porting), Miryoku HRM (GACS), LT thumbs, BUTTON on Z and / |
 | 1 | TAP | Plain QWERTY, no tap-hold; left Fn → MOUSE (hold), right Fn → Enter. Ortho / col-staggered ports: Colemak matrix without mod-taps instead (see Porting) |
 | 2 | EXTRA | Plain QWERTY with `;` in place (Ж), same HRM / LT positions as BASE |
 | 3 | GAME | Default layer, entered by combo (see above). WASD shifted one column right, arrows on the right; Fn thumbs → GMFN / FUN |
