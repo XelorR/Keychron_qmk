@@ -54,7 +54,7 @@
 
 **Без переключателя** нужны оба пути: вход в TAP и комбо из обеих клавиш верхнего ряда под мизинцами (qwerty-Q + qwerty-P) на TAP для выхода.
 
-**Шорткаты.** Задать `U_SHORTCUTS` в `config.h`: по умолчанию `U_SC_WIN_INS`, `U_SC_WIN_CTRL`, если пользователь хочет `Ctrl+C / V`, `U_SC_MAC`, если он говорит, что работает на Mac. От этого зависят undo, cut, copy, paste, redo и переключение вкладок.
+**Шорткаты.** Задать `U_SHORTCUTS` в `config.h`: по умолчанию `U_SC_WIN_INS`, `U_SC_WIN_CTRL`, если пользователь хочет `Ctrl+C / V`, `U_SC_MAC`, если он говорит, что работает на Mac. От этого зависят undo, cut, copy, paste, redo, переключение вкладок и клавиша скриншота.
 
 **Bootloader.** На всех платах с физической клавишей Esc `QK_BOOT` (обычный, без tap dance) ставится на позицию Esc слоёв MEDIA и FUN — тех из них, что есть.
 
@@ -88,9 +88,12 @@
 | Место | Клавиши |
 |-------|---------|
 | Верхний ряд слева (qwerty Q W E R) | Del, предыдущая вкладка, Tab, следующая вкладка (`KC_DEL`, `U_TPRV`, `KC_TAB`, `U_TNXT`) |
+| qwerty-T | запасной `` ` `` (`KC_GRV`), на всех платах с одним пробелом |
+| qwerty-G | скриншот, `U_PSCR`: Print Screen, на macOS `Cmd+Shift+4` |
+| Верхний ряд справа (qwerty Y U I O P) | Esc, колесо влево, вниз, вверх, вправо (`KC_ESC`, `MS_WHLL`, `MS_WHLD`, `MS_WHLU`, `MS_WHLR`) |
 | Home row слева | Gui Alt Ctrl Shift |
 | Нижний ряд слева (qwerty Z X C V B) | undo, cut, copy, paste, redo |
-| Правая половина | как в полной раскладке: redo paste copy cut undo / `CW_TOGG` и стрелки / Ins Home PgDn PgUp End |
+| Правая половина, home и нижний ряды | как в полной раскладке: `CW_TOGG` и стрелки / Ins Home PgDn PgUp End |
 | Клавиши справа от ядра | `{ } " \|` |
 
 Фиксации слоёв не переносятся: в TAP ведёт переключатель или комбо, в EXTRA — языковые комбо.

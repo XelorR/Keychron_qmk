@@ -82,11 +82,13 @@ typedef enum {
 #    define U_RDO G(S(KC_Z))
 #    define U_TPRV G(S(KC_LBRC)) // previous tab (used by ports)
 #    define U_TNXT G(S(KC_RBRC)) // next tab
+#    define U_PSCR G(S(KC_4))    // area screenshot (used by ports)
 #else
 #    define U_UND C(KC_Z)
 #    define U_RDO C(KC_Y)
 #    define U_TPRV C(KC_PGUP)
 #    define U_TNXT C(KC_PGDN)
+#    define U_PSCR KC_PSCR
 #    if U_SHORTCUTS == U_SC_WIN_CTRL
 #        define U_CUT C(KC_X)
 #        define U_CPY C(KC_C)

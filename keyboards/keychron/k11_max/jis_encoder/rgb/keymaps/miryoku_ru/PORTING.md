@@ -54,7 +54,7 @@ No angle mod and no FAT Z: the bottom-left row is `Z X C V B` on the qwerty-Z to
 
 **Without a switch** both ways are required: a way into TAP, and the combo of both top-row pinky keys (qwerty-Q + qwerty-P) on TAP to leave it.
 
-**Shortcuts.** Set `U_SHORTCUTS` in `config.h`: `U_SC_WIN_INS` by default, `U_SC_WIN_CTRL` if the user wants `Ctrl+C / V`, `U_SC_MAC` if the user says they use a Mac. Undo, cut, copy, paste, redo and tab switching follow it.
+**Shortcuts.** Set `U_SHORTCUTS` in `config.h`: `U_SC_WIN_INS` by default, `U_SC_WIN_CTRL` if the user wants `Ctrl+C / V`, `U_SC_MAC` if the user says they use a Mac. Undo, cut, copy, paste, redo, tab switching and the screenshot key follow it.
 
 **Bootloader.** On every board with a physical Esc key, `QK_BOOT` (plain, no tap dance) goes on the Esc position of MEDIA and FUN, whichever of them exist.
 
@@ -88,9 +88,12 @@ No angle mod and no FAT Z: the bottom-left row is `Z X C V B` on the qwerty-Z to
 | Place | Keys |
 |-------|------|
 | Top row, left (qwerty Q W E R) | Del, previous tab, Tab, next tab (`KC_DEL`, `U_TPRV`, `KC_TAB`, `U_TNXT`) |
+| qwerty-T | a spare `` ` `` (`KC_GRV`), on every single-spacebar board |
+| qwerty-G | screenshot, `U_PSCR`: Print Screen, on macOS `Cmd+Shift+4` |
+| Top row, right (qwerty Y U I O P) | Esc, wheel left, down, up, right (`KC_ESC`, `MS_WHLL`, `MS_WHLD`, `MS_WHLU`, `MS_WHLR`) |
 | Home row, left | Gui Alt Ctrl Shift |
 | Bottom row, left (qwerty Z X C V B) | undo, cut, copy, paste, redo |
-| Right half | as in the full keymap: redo paste copy cut undo / `CW_TOGG` and arrows / Ins Home PgDn PgUp End |
+| Right half, home and bottom rows | as in the full keymap: `CW_TOGG` and arrows / Ins Home PgDn PgUp End |
 | Keys right of the core | `{ } " \|` |
 
 No layer locks are ported: TAP is reached by the switch or a combo, EXTRA by the language combos.
