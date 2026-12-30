@@ -2,6 +2,16 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+/* ---------------- Editing shortcuts ---------------- */
+
+#define U_SC_WIN_INS 0  // Windows / Linux: Ctrl+Ins, Shift+Ins (default)
+#define U_SC_WIN_CTRL 1 // Windows / Linux: Ctrl+C, Ctrl+V
+#define U_SC_MAC 2      // macOS: Cmd+Z/X/C/V, Cmd+Shift+Z
+
+#ifndef U_SHORTCUTS
+#    define U_SHORTCUTS U_SC_WIN_INS
+#endif
+
 /* ---------------- Tap-hold ---------------- */
 
 // Fallback term; real values per finger come from get_tapping_term() in keymap.c

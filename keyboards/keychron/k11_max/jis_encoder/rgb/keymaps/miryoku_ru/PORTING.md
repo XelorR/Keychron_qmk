@@ -54,6 +54,10 @@ No angle mod and no FAT Z: the bottom-left row is `Z X C V B` on the qwerty-Z to
 
 **Without a switch** both ways are required: a way into TAP, and the combo of both top-row pinky keys (qwerty-Q + qwerty-P) on TAP to leave it.
 
+**Shortcuts.** Set `U_SHORTCUTS` in `config.h`: `U_SC_WIN_INS` by default, `U_SC_WIN_CTRL` if the user wants `Ctrl+C / V`, `U_SC_MAC` if the user says they use a Mac. Undo, cut, copy, paste, redo and tab switching follow it.
+
+**Bootloader.** On every board with a physical Esc key, `QK_BOOT` (plain, no tap dance) goes on the Esc position of MEDIA and FUN, whichever of them exist.
+
 **Tap-hold tuning** is copied as a whole: `config.h` options, per-finger tapping terms and Flow Tap terms, Hold On Other Key Press for Shift, retro tapping with the `F18` neutralizer, Quick Tap Term 0, one-shot disabled. Rebuild `chordal_hold_layout` for the new matrix: thumbs and space are `*`, the rest follow the physical half.
 
 **Language** logic is copied as a whole: EXTRA, SHORTCUT (also triggered by physical Ctrl / Alt / Win), NAV_E and other overlays of the layers that exist, language combos, scheme selection, `CW_RU`. The letter combos for Х Э Ъ Ё are needed only where `[ ] ' `` ` have no physical keys.
@@ -83,14 +87,20 @@ No angle mod and no FAT Z: the bottom-left row is `Z X C V B` on the qwerty-Z to
 
 | Place | Keys |
 |-------|------|
-| Top row, left (qwerty Q W E R) | boot, lock TAP, lock EXTRA, lock BASE (tap dances, as in the full keymap) |
+| Top row, left (qwerty Q W E R) | Del, previous tab, Tab, next tab (`KC_DEL`, `U_TPRV`, `KC_TAB`, `U_TNXT`) |
 | Home row, left | Gui Alt Ctrl Shift |
-| qwerty-G | Del, if the board has no Del key |
 | Bottom row, left (qwerty Z X C V B) | undo, cut, copy, paste, redo |
 | Right half | as in the full keymap: redo paste copy cut undo / `CW_TOGG` and arrows / Ins Home PgDn PgUp End |
 | Keys right of the core | `{ } " \|` |
 
-The layer locks of the bottom row are not ported.
+No layer locks are ported: TAP is reached by the switch or a combo, EXTRA by the language combos.
+
+With Alt held on the home row, qwerty-E gives Alt+Tab.
+
+| Tab switching | Windows / Linux | macOS |
+|---------------|-----------------|-------|
+| Previous | `Ctrl+PgUp` | `Cmd+Shift+[` |
+| Next | `Ctrl+PgDn` | `Cmd+Shift+]` |
 
 **NAV number row** depends on the F-row:
 

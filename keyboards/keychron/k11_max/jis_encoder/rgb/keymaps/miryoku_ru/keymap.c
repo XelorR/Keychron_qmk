@@ -73,12 +73,30 @@ typedef enum {
 #define U_NA KC_NO // present but not available for use
 #define U_NU KC_NO // available but not used
 
-// Clipboard: Ctrl/Shift+Ins work the same in US and RU OS layouts
-#define U_UND C(KC_Z)
-#define U_CUT C(KC_X)
-#define U_CPY C(KC_INS)
-#define U_PST S(KC_INS)
-#define U_RDO C(KC_Y)
+// Editing shortcuts, selected by U_SHORTCUTS in config.h
+#if U_SHORTCUTS == U_SC_MAC
+#    define U_UND G(KC_Z)
+#    define U_CUT G(KC_X)
+#    define U_CPY G(KC_C)
+#    define U_PST G(KC_V)
+#    define U_RDO G(S(KC_Z))
+#    define U_TPRV G(S(KC_LBRC)) // previous tab (used by ports)
+#    define U_TNXT G(S(KC_RBRC)) // next tab
+#else
+#    define U_UND C(KC_Z)
+#    define U_RDO C(KC_Y)
+#    define U_TPRV C(KC_PGUP)
+#    define U_TNXT C(KC_PGDN)
+#    if U_SHORTCUTS == U_SC_WIN_CTRL
+#        define U_CUT C(KC_X)
+#        define U_CPY C(KC_C)
+#        define U_PST C(KC_V)
+#    else // U_SC_WIN_INS: Ctrl/Shift+Ins also work in terminals
+#        define U_CUT C(KC_X)
+#        define U_CPY C(KC_INS)
+#        define U_PST S(KC_INS)
+#    endif
+#endif
 
 // Board extras outside the Miryoku core (Windows)
 #define U_WIN KC_LGUI
@@ -128,10 +146,10 @@ enum {
     LT(U_MEDIA, KC_ESC), LT(U_NAV, KC_SPC), LT(U_MOUSE, KC_TAB), LT(U_SYM, KC_ENT), LT(U_NUM, KC_BSPC), LT(U_FUN, KC_DEL)
 
 #define ROW0_NUM   KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC, KC_BSPC, KC_MUTE
-#define ROW0_FHIGH _______, KC_F13,  KC_F14,  KC_F15,  KC_F16,  KC_F17,  KC_F18,  KC_F19,  KC_F20,  KC_F21,  KC_F22,  KC_F23,  KC_F24,  _______, _______, UG_TOGG
+#define ROW0_FHIGH QK_BOOT, KC_F13,  KC_F14,  KC_F15,  KC_F16,  KC_F17,  KC_F18,  KC_F19,  KC_F20,  KC_F21,  KC_F22,  KC_F23,  KC_F24,  _______, _______, UG_TOGG
 // ANSI shifted number row (NAV, MOUSE, NUM, SYM). Sent as US keycodes, so under the RU OS layout: Ё ! " № ; % : ? * ( ) _ +
 #define ROW0_SHIFT KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_UNDS, KC_PLUS, _______, _______, UG_TOGG
-#define ROW0_MEDIA _______, KC_BRID, KC_BRIU, U_MCTL,  U_MYCM,  UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG
+#define ROW0_MEDIA QK_BOOT, KC_BRID, KC_BRIU, U_MCTL,  U_MYCM,  UG_VALD, UG_VALU, KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, _______, _______, UG_TOGG
 #define ROW0_TRNS  _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______
 #define ROW4_HOLD  KC_LCTL, U_WIN,   U_ALT,   THUMBS_HOLD, U_CMD, KC_LEFT, KC_DOWN, KC_RGHT
 

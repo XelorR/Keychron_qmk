@@ -36,7 +36,13 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 - **Ж Э Х Ъ Б Ю Ё.** On EXTRA, Ж is on `;` (right pinky home row, Gui mod-tap), Б and Ю on `,` and `.`. Х, Э, Ъ, Ё do not fit the 3x5 core, so they are combos (EXTRA only, see [Combos](#combos)). On boards with extra keys, `[ ] ' `` ` sit where they usually do.
 - **SHORTCUT layer** (a copy of BASE) turns on automatically while Ctrl, Alt or Gui is held on EXTRA (Shift and AltGr do not count). Shortcuts stay on the BASE positions in Russian too. A mod-tap hold is processed before the buffered letter, so the letter already resolves on SHORTCUT.
-- **Clipboard** on `Ctrl+Ins` / `Shift+Ins` (BUTTON layer): works similarly for terminals and other apps.
+- **Editing shortcuts** are chosen at build time with `U_SHORTCUTS` in `config.h`:
+
+  | Value | Undo / cut / copy / paste / redo |
+  |-------|----------------------------------|
+  | `U_SC_WIN_INS` (default) | `Ctrl+Z` / `Ctrl+X` / `Ctrl+Ins` / `Shift+Ins` / `Ctrl+Y`; copy and paste also work in terminals |
+  | `U_SC_WIN_CTRL` | `Ctrl+Z` / `X` / `C` / `V` / `Y`; note that `Ctrl+C` interrupts in a terminal |
+  | `U_SC_MAC` | `Cmd+Z` / `X` / `C` / `V`, `Cmd+Shift+Z` |
 - **EXTRA overlays** (NAV_E, NUM_E, SYM_E) sit on top of NAV, NUM, SYM only when EXTRA is the current alpha layer. They swap in keycodes that produce the same symbol the layer shows under the RU OS layout: `;` → `Shift+4`, `.` → `/`, `:` → `Shift+6`. NAV_E also puts `CW_RU` in place of `CW_TOGG`.
 - **Russian Caps Word (`CW_RU`)** treats `; ' [ ] , . `` ` `` (ЖЭХЪБЮЁ) as letters; digits, Backspace, Delete and underscore do not end it. `Shift + CW` gives Caps Lock (key overrides).
 - **Flow Tap** counts the ЖЭХЪБЮЁ positions as letters (see block 3).
@@ -82,6 +88,7 @@ The keymap is static: VIA is disabled in `rules.mk` (a VIA dynamic keymap would 
 
 - **What is beyond the core**: number row, Tab/Esc/Shift/Ctrl column, `[ ] '`, arrows, Home, `BAT_LVL`, media row, encoder. The extra B on the right half (Alice) duplicates the key to its left.
 - **Top row above the letters**: a media row on MEDIA (brightness, Task View, My Computer, backlight, player, volume), ANSI shifted symbols ``~ ! @ # $ % ^ & * ( ) _ +`` on NAV, MOUSE, NUM and SYM (from `` ` `` to `=`; with the RU OS layout they type `Ё ! " № ; % : ? * ( ) _ +`), F13–F24 on FUN (same keys as F1–F12, `1` to `=`; free for global hotkeys, but macOS only knows up to F20, and `F18` with Alt or Gui is also sent by the retro tapping neutralizer), transparent on BUTTON (the number row from the layer below shows through).
+- **Bootloader** (`QK_BOOT`, a single press) is on the physical Esc position of MEDIA and FUN. FUN is also reachable from GAME.
 - **Keys right of the core** on NAV, MOUSE, NUM and SYM: `[` `]` positions give `{` `}`, `'` gives `"`, the backslash key (left of Enter, Enter on BASE) gives `|`. With the RU OS layout they type `Х Ъ Э /`.
 - **Mac/Win** (Keychron hardware switch) selects the default layer:
 
@@ -159,7 +166,7 @@ Not on this board, required on ortholinear / column-staggered ports: the TAP →
 | 2 | EXTRA | Plain QWERTY with `;` in place (Ж), same HRM / LT positions as BASE |
 | 3 | GAME | Default layer, entered by combo (see above). WASD shifted one column right, arrows on the right; Fn thumbs → GMFN / FUN |
 | 4 | SHORTCUT | Copy of BASE. Turns on automatically while Ctrl, Alt or Gui is held on EXTRA |
-| 5 | BUTTON | Copy-paste and typical shortcuts for working together with the mouse: undo / cut / copy / paste / redo on the top and bottom letter rows, mirrored so either hand can press them while the other holds the mouse. Mods on the home row for Ctrl / Shift / Alt / Gui + click. Thumbs: mouse buttons. Copy and paste are `Ctrl+Ins` / `Shift+Ins` |
+| 5 | BUTTON | Copy-paste and typical shortcuts for working together with the mouse: undo / cut / copy / paste / redo on the top and bottom letter rows, mirrored so either hand can press them while the other holds the mouse. Mods on the home row for Ctrl / Shift / Alt / Gui + click. Thumbs: mouse buttons. Shortcuts follow `U_SHORTCUTS` |
 | 6 | NAV | Miryoku, extra Del; shifted symbols on the number row and right of the core |
 | 7 | NAV_E | Overlay for NAV+EXTRA: `CW_RU` instead of `CW_TOGG` |
 | 8 | MOUSE | Miryoku, extra Del, shifted symbols on the number row and right of the core, `JIGGLE` on the qwerty-H position |
